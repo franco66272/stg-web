@@ -1,495 +1,445 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STG — Reparación de PC y Consolas | Barrio Cardenal Samoré, CABA</title>
-<meta name="description" content="Reparación de PC, notebooks, consolas y joysticks (drift, flex, carga). Armado de PC y mantenimiento. Barrio Cardenal Samoré, CABA. Coordiná por WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg-0:#0b1f2e;
-    --bg-1:#0e2233;
-    --bg-2:#123048;
-    --panel:#153a55;
-    --grid-line: rgba(140, 190, 214, 0.08);
-    --text-hi:#eaf4f8;
-    --text-mid:#a9c4d4;
-    --text-dim:#5f7f92;
-    --signal:#31d6a8;
-    --signal-dim: rgba(49, 214, 168, 0.15);
-    --warn:#ffb54a;
-    --warn-dim: rgba(255, 181, 74, 0.15);
-    --fault:#ff6b6b;
-    --line-hairline: rgba(140, 190, 214, 0.18);
-    --radius: 10px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STG — Reparación de consolas, joysticks y PC en Villa Lugano</title>
+  <meta name="description" content="Reparación de PS4, PS5, Xbox, joysticks y PC en Barrio Cardenal Samoré, Villa Lugano. HDMI, drift, mantenimiento, microsoldadura y diagnóstico con presupuesto previo.">
+  <meta name="theme-color" content="#f2efe8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="STG — Reparación de consolas, joysticks y PC">
+  <meta property="og:description" content="Servicio técnico en Villa Lugano. Contanos qué falla y coordinamos el ingreso al taller.">
+  <meta property="og:image" content="assets/stg-social.webp">
+  <meta property="og:locale" content="es_AR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f2efe8;
+      --paper-dark: #e8e3d9;
+      --ink: #202321;
+      --muted: #666b66;
+      --line: #c9c7bf;
+      --orange: #d65b2f;
+      --green: #247653;
+      --white: #fffefa;
+      --mono: "IBM Plex Mono", monospace;
+      --body: "DM Sans", sans-serif;
+      --display: "Barlow Condensed", Impact, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.55; }
+    a { color: inherit; }
+    button, select { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin: auto; }
+    .mono { font: 500 .72rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+    .topline { border-bottom: 1px solid var(--ink); background: var(--paper); }
+    .topline-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 800 1.05rem var(--display); letter-spacing: -.04em; transform: rotate(-3deg); }
+    .brand-copy { display: grid; line-height: 1.05; }
+    .brand-copy strong { font: 800 1.65rem var(--display); letter-spacing: .015em; }
+    .brand-copy small { margin-top: 5px; font: 500 .58rem var(--mono); color: var(--muted); letter-spacing: .12em; }
+    .navlinks { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
+    .navlinks a { text-decoration: none; font-size: .85rem; font-weight: 600; }
+    .navlinks a:hover { color: var(--orange); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 9px; padding: 12px 16px; background: var(--green); color: white; text-decoration: none; font-weight: 700; font-size: .84rem; }
+    .nav-cta:hover, .button-green:hover { background: #195b3e; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; padding: 8px 11px; }
+    .hero { padding: 58px 0 50px; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: clamp(30px, 6vw, 78px); align-items: center; }
+    .kicker { display: flex; align-items: center; gap: 11px; color: var(--orange); margin-bottom: 22px; }
+    .kicker:before { content: ""; width: 34px; height: 2px; background: var(--orange); }
+    h1 { max-width: 700px; margin: 0; font: 800 clamp(3.3rem, 7.5vw, 6.5rem)/.88 var(--display); letter-spacing: -.025em; text-transform: uppercase; }
+    h1 em { color: var(--orange); font-style: normal; }
+    .hero-copy { max-width: 530px; margin: 24px 0 25px; color: #4e544f; font-size: 1.03rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; text-decoration: none; font-weight: 700; font-size: .88rem; border: 1px solid var(--ink); }
+    .button-green { background: var(--green); color: white; border-color: var(--green); }
+    .button-outline { background: transparent; }
+    .button-outline:hover { background: var(--ink); color: white; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); }
+    .hero-note span { font: 500 .65rem var(--mono); text-transform: uppercase; }
+    .hero-note b { color: var(--ink); font-weight: 600; }
+    .bench-photo { position: relative; min-height: 430px; background: #c9c5bb; overflow: hidden; }
+    .bench-photo img { width: 100%; height: 430px; object-fit: cover; }
+    .photo-placeholder { height: 430px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; background: repeating-linear-gradient(135deg,#d9d5cc 0,#d9d5cc 14px,#d0cbc1 14px,#d0cbc1 15px); }
+    .photo-placeholder strong { max-width: 290px; font: 800 2.1rem/.95 var(--display); text-transform: uppercase; }
+    .photo-placeholder span { max-width: 260px; font: 500 .68rem var(--mono); }
+    .photo-stamp { position: absolute; right: 16px; bottom: 16px; padding: 9px 12px; background: var(--orange); color: white; font: 500 .62rem var(--mono); text-transform: uppercase; }
+    .ticker { background: var(--ink); color: var(--paper); overflow: hidden; }
+    .ticker-inner { display: flex; justify-content: space-between; gap: 22px; padding: 13px 0; white-space: nowrap; color: #d4d0c7; }
+    .ticker-inner span { font: 500 .65rem var(--mono); text-transform: uppercase; }
+    .ticker-inner b { color: #ef895f; font-weight: 500; }
+    section.content { padding: 82px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 170px 1fr; gap: 25px; margin-bottom: 40px; }
+    .section-index { padding-top: 10px; color: var(--orange); }
+    .section-index span { display: block; margin-top: 8px; color: var(--muted); }
+    h2 { margin: 0; max-width: 750px; font: 800 clamp(2.6rem, 5vw, 4.3rem)/.91 var(--display); letter-spacing: -.015em; text-transform: uppercase; }
+    .section-intro { max-width: 560px; margin: 15px 0 0; color: var(--muted); }
+    .service-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 55px; align-items: start; }
+    .service-aside { position: sticky; top: 24px; }
+    .service-aside p { max-width: 300px; color: var(--muted); }
+    .service-aside .mono { color: var(--orange); }
+    .service-group { border-top: 2px solid var(--ink); }
+    .service-group + .service-group { margin-top: 34px; }
+    .service-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0 10px; }
+    .service-title h3 { margin: 0; font: 700 2rem var(--display); text-transform: uppercase; }
+    .service-title span { color: var(--orange); }
+    .service-list { list-style: none; margin: 0; padding: 0; }
+    .service-list li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); color: #4f554f; }
+    .service-list li:before { content: "↳"; color: var(--orange); font: 600 1rem var(--mono); }
+    .service-list strong { color: var(--ink); font-weight: 700; }
+    .process { background: var(--paper-dark); }
+    .process-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; }
+    .process-lead { max-width: 400px; font-size: 1rem; color: var(--muted); }
+    .steps { border-top: 2px solid var(--ink); }
+    .step { display: grid; grid-template-columns: 62px 1fr; gap: 16px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .step-no { color: var(--orange); font: 700 1.8rem var(--display); }
+    .step h3 { margin: 0 0 4px; font-size: 1rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .cases-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .case-placeholder { min-height: 320px; padding: 20px; background: #d6d1c7; display: flex; align-items: end; position: relative; }
+    .case-placeholder:before { content: "FOTO REAL DEL TALLER"; position: absolute; top: 20px; left: 20px; font: 500 .65rem var(--mono); color: #666; }
+    .case-placeholder strong { max-width: 270px; font: 700 2.1rem/.95 var(--display); text-transform: uppercase; }
+    .case-copy { padding: 12px 0 26px; border-bottom: 1px solid var(--line); }
+    .case-copy .mono { color: var(--orange); }
+    .case-copy h3 { margin: 9px 0 5px; font: 700 1.55rem var(--display); text-transform: uppercase; }
+    .case-copy p { max-width: 460px; margin: 0; color: var(--muted); }
+    .faq-wrap { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; }
+    .faq-list { border-top: 2px solid var(--ink); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; list-style: none; padding: 17px 32px 17px 0; position: relative; font-weight: 700; }
+    summary::-webkit-details-marker { display: none; }
+    summary:after { content: "+"; position: absolute; right: 4px; top: 12px; color: var(--orange); font: 500 1.4rem var(--mono); }
+    details[open] summary:after { content: "−"; }
+    details p { max-width: 620px; margin: 0; padding: 0 24px 18px 0; color: var(--muted); font-size: .9rem; }
+    .reviews { background: var(--ink); color: var(--paper); }
+    .reviews h2 { color: var(--paper); }
+    .reviews .section-index span, .reviews .section-intro { color: #b5b6af; }
+    .review-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 22px 0; border-top: 1px solid #555953; border-bottom: 1px solid #555953; }
+    .stars { color: #f2a166; letter-spacing: .12em; font-size: 1.3rem; }
+    .review-row p { margin: 6px 0 0; color: #c4c5bd; }
+    .review-link { flex: 0 0 auto; color: #f2a166; font-weight: 700; text-decoration: none; border-bottom: 1px solid #f2a166; padding-bottom: 4px; }
+    .location-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+    .location-data { margin-top: 28px; }
+    .data-row { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .data-row .mono { display: block; color: var(--orange); margin-bottom: 5px; }
+    .data-row strong { font-weight: 600; }
+    .hours { margin-top: 24px; width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .hours td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .hours td:last-child { text-align: right; font-family: var(--mono); font-size: .76rem; }
+    .map-box { min-height: 430px; background: var(--paper-dark); }
+    .map-box iframe { width: 100%; height: 430px; border: 0; filter: grayscale(1) contrast(.92); }
+    footer { padding: 34px 0 100px; background: var(--paper-dark); }
+    .footer-main { display: flex; justify-content: space-between; gap: 28px; align-items: start; }
+    .footer-main strong { font: 800 2rem var(--display); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .footer-links a { text-decoration: none; font-size: .85rem; font-weight: 600; }
+    .footer-note { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); }
+    .wa-float { position: fixed; z-index: 30; right: 20px; bottom: 20px; background: var(--green); color: white; text-decoration: none; padding: 14px 17px; font-weight: 700; box-shadow: 0 4px 18px #0002; }
+    .triage { padding: 25px; background: var(--white); border: 1px solid var(--line); }
+    .triage h3 { margin: 0 0 18px; font: 700 1.9rem var(--display); text-transform: uppercase; }
+    .triage label { display: block; margin: 14px 0 6px; color: var(--muted); font: 500 .65rem var(--mono); text-transform: uppercase; }
+    .triage select { width: 100%; padding: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .triage button { width: 100%; border: 0; margin-top: 18px; padding: 14px; background: var(--green); color: white; font-weight: 700; cursor: pointer; }
+    .triage small { display: block; margin-top: 10px; color: var(--muted); }
+    .faq-location-note { margin-top: 16px; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 850px) {
+      .navlinks { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 24px; background: var(--paper); border-bottom: 1px solid var(--ink); flex-direction: column; align-items: start; }
+      .navlinks.open { display: flex; }
+      .menu-toggle { display: inline-block; }
+      .topline-inner { min-height: 70px; }
+      .hero-grid, .service-layout, .process-grid, .cases-layout, .faq-wrap, .location-grid { grid-template-columns: 1fr; gap: 34px; }
+      .bench-photo, .bench-photo img, .photo-placeholder { min-height: 300px; height: 300px; }
+      .section-head { grid-template-columns: 1fr; gap: 8px; }
+      .section-index span { display: inline; margin-left: 10px; }
+      .service-aside { position: static; }
+      .process-grid, .faq-wrap { gap: 28px; }
+      .map-box, .map-box iframe { min-height: 340px; height: 340px; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 30px, 1180px); }
+      .hero { padding: 38px 0 34px; }
+      h1 { font-size: clamp(3.35rem, 16vw, 5rem); }
+      section.content { padding: 58px 0; }
+      .topline-inner { gap: 10px; }
+      .brand-copy strong { font-size: 1.45rem; }
+      .brand-copy small { font-size: .5rem; }
+      .nav-cta { padding: 10px; font-size: .75rem; }
+      .review-row, .footer-main { flex-direction: column; align-items: start; }
+      .ticker-inner { overflow: auto; justify-content: start; }
+      .wa-float { right: 12px; bottom: 12px; padding: 12px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "STG – Reparación de PC y Consolas",
+    "description": "Servicio técnico de consolas, joysticks, PC y notebooks en Barrio Cardenal Samoré, Villa Lugano, CABA.",
+    "telephone": "+54-11-2404-7058",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Barrio Cardenal Samoré",
+      "addressLocality": "Villa Lugano",
+      "addressRegion": "Ciudad Autónoma de Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "areaServed": ["Villa Lugano", "Barrio Cardenal Samoré", "CABA"],
+    "sameAs": [
+      "https://www.instagram.com/service_tec_garcia/",
+      "https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/"
+    ],
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"18:30","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de reparación",
+      "itemListElement": [
+        {"@type":"OfferCatalog","name":"Reparación de consolas PS4, PS5 y Xbox"},
+        {"@type":"OfferCatalog","name":"Reparación de joysticks DualSense, DualShock 4 y Xbox"},
+        {"@type":"OfferCatalog","name":"Reparación y mantenimiento de PC y notebooks"}
+      ]
+    }
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
-  body{
-    background:
-      linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-0)),
-      repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 48px),
-      repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 48px);
-    color: var(--text-hi);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  a{color:inherit;}
-  .mono{font-family:'JetBrains Mono', monospace;}
-  h1,h2,h3{font-family:'Space Grotesk', sans-serif;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
-
-  /* focus visibility */
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--signal);
-    outline-offset:3px;
-  }
-
-  /* ---------- HEADER ---------- */
-  header{
-    position:sticky; top:0; z-index:50;
-    background: rgba(11,31,46,0.85);
-    backdrop-filter: blur(10px);
-    border-bottom:1px solid var(--line-hairline);
-  }
-  .nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 0;
-  }
-  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; letter-spacing:0.02em;}
-  .brand-mark{width:34px; height:34px; flex-shrink:0;}
-  .brand small{display:block; font-family:'JetBrains Mono', monospace; font-weight:400; font-size:0.65rem; color:var(--text-dim); letter-spacing:0.08em;}
-  nav.links{display:flex; gap:28px; font-size:0.92rem; color:var(--text-mid);}
-  nav.links a{text-decoration:none; transition:color 0.15s;}
-  nav.links a:hover{color:var(--text-hi);}
-  .cta-btn{
-    display:inline-flex; align-items:center; gap:8px;
-    background: var(--signal); color:#06231b; font-weight:600; font-size:0.9rem;
-    padding:10px 18px; border-radius:8px; text-decoration:none;
-    border:1px solid var(--signal);
-    transition: transform 0.15s, box-shadow 0.15s;
-    white-space:nowrap;
-  }
-  .cta-btn:hover{ transform:translateY(-1px); box-shadow:0 6px 20px var(--signal-dim); }
-  .cta-btn.ghost{
-    background:transparent; color:var(--text-hi); border:1px solid var(--line-hairline);
-  }
-  .cta-btn.ghost:hover{ border-color:var(--signal); color:var(--signal); box-shadow:none; }
-  .mobile-hide{display:flex;}
-  @media (max-width:760px){ .mobile-hide{display:none;} }
-
-  /* ---------- HERO ---------- */
-  .hero{ padding:64px 0 40px; }
-  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:start; }
-  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
-
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'JetBrains Mono', monospace; font-size:0.75rem; letter-spacing:0.08em;
-    color: var(--signal); border:1px solid rgba(49,214,168,0.35); background:var(--signal-dim);
-    padding:6px 12px; border-radius:100px; margin-bottom:22px;
-  }
-  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px var(--signal);}
-
-  h1{
-    font-size:clamp(2.2rem, 4.6vw, 3.5rem);
-    line-height:1.06; font-weight:700; letter-spacing:-0.01em;
-    margin-bottom:20px;
-  }
-  h1 .accent{color:var(--signal);}
-  .lede{ color:var(--text-mid); font-size:1.08rem; max-width:520px; margin-bottom:30px; }
-  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px; }
-  .trust-row{ display:flex; gap:26px; flex-wrap:wrap; font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--text-dim); }
-  .trust-row strong{ color:var(--text-hi); font-weight:600; }
-
-  /* ---------- TICKET PANEL (signature-adjacent, hero) ---------- */
-  .ticket{
-    background: var(--panel);
-    border:1px solid var(--line-hairline);
-    border-radius: var(--radius);
-    overflow:hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-  }
-  .ticket-head{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:14px 18px; border-bottom:1px dashed var(--line-hairline);
-    font-family:'JetBrains Mono', monospace; font-size:0.72rem; letter-spacing:0.06em; color:var(--text-dim);
-  }
-  .ticket-head .live{ color:var(--signal); display:flex; align-items:center; gap:6px;}
-  .ticket-head .live .dot{width:6px;height:6px;border-radius:50%;background:var(--signal); animation:pulse 1.8s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
-  .ticket-body{ padding:18px; }
-  .ticket-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:10px 0; border-bottom:1px solid var(--grid-line);
-    font-size:0.85rem;
-  }
-  .ticket-row:last-child{border-bottom:none;}
-  .ticket-row .label{ color:var(--text-dim); font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em;}
-  .ticket-row .val{ color:var(--text-hi); font-weight:500; text-align:right; }
-  .status-pill{
-    font-family:'JetBrains Mono', monospace; font-size:0.68rem; font-weight:600;
-    padding:3px 9px; border-radius:100px; letter-spacing:0.04em;
-  }
-  .status-pill.ok{ background:var(--signal-dim); color:var(--signal); }
-  .status-pill.wait{ background:var(--warn-dim); color:var(--warn); }
-  .ticket-foot{
-    padding:16px 18px; border-top:1px solid var(--line-hairline);
-    display:flex; gap:10px;
-  }
-  .ticket-foot .cta-btn{ flex:1; justify-content:center; }
-
-  /* ---------- SECTIONS shared ---------- */
-  section{ padding:78px 0; border-top:1px solid var(--line-hairline); }
-  .section-tag{
-    font-family:'JetBrains Mono', monospace; font-size:0.75rem; letter-spacing:0.1em; color:var(--text-dim);
-    text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:10px;
-  }
-  .section-tag::before{content:''; width:22px; height:1px; background:var(--text-dim);}
-  .section-title{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:700; margin-bottom:14px; max-width:640px;}
-  .section-sub{ color:var(--text-mid); max-width:560px; margin-bottom:44px; }
-
-  /* ---------- SERVICIOS ---------- */
-  .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  @media (max-width:860px){ .svc-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:560px){ .svc-grid{grid-template-columns:1fr;} }
-  .svc-card{
-    background:var(--bg-2); border:1px solid var(--line-hairline); border-radius:var(--radius);
-    padding:22px; transition:border-color 0.2s, transform 0.2s;
-  }
-  .svc-card:hover{ border-color:var(--signal); transform:translateY(-3px); }
-  .svc-icon{ width:38px; height:38px; margin-bottom:16px; color:var(--signal); }
-  .svc-card h3{ font-size:1.02rem; margin-bottom:8px; }
-  .svc-card p{ color:var(--text-mid); font-size:0.88rem; }
-
-  /* ---------- DIAGNOSTIC SIGNATURE ---------- */
-  .diag-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
-  @media (max-width:900px){ .diag-wrap{grid-template-columns:1fr;} }
-  .diag-list{ display:flex; flex-direction:column; gap:2px; }
-  .diag-item{
-    display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:8px;
-    border:1px solid transparent; cursor:default; transition:background 0.2s, border-color 0.2s;
-  }
-  .diag-item:hover{ background:var(--bg-2); border-color:var(--line-hairline); }
-  .diag-item .tag{
-    font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:var(--bg-0);
-    background:var(--signal); width:34px; height:22px; border-radius:4px;
-    display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;
-  }
-  .diag-item .txt strong{ display:block; font-size:0.95rem; font-weight:600; }
-  .diag-item .txt span{ color:var(--text-dim); font-size:0.82rem; }
-
-  .schematic-box{
-    background:var(--bg-2); border:1px solid var(--line-hairline); border-radius:var(--radius);
-    padding:24px; position:relative;
-  }
-  .schematic-box svg{ width:100%; height:auto; display:block; }
-  .schem-caption{
-    margin-top:14px; font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--text-dim);
-    display:flex; justify-content:space-between;
-  }
-
-  /* ---------- PROCESO ---------- */
-  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-  @media (max-width:900px){ .steps{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
-  .step{ position:relative; padding-top:8px; }
-  .step-num{
-    font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--signal);
-    display:block; margin-bottom:10px;
-  }
-  .step h3{ font-size:1rem; margin-bottom:8px; }
-  .step p{ color:var(--text-mid); font-size:0.86rem; }
-  .steps .step:not(:last-child)::after{
-    content:''; position:absolute; top:14px; right:-10px; width:20px; height:1px;
-    background:var(--line-hairline);
-    display:none;
-  }
-  @media (min-width:901px){ .steps .step:not(:last-child)::after{display:block;} }
-
-  /* ---------- ZONA / HORARIO ---------- */
-  .zone-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
-  @media (max-width:900px){ .zone-grid{grid-template-columns:1fr;} }
-  .info-block{ margin-bottom:26px; }
-  .info-block .label{
-    font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase;
-    color:var(--text-dim); letter-spacing:0.06em; margin-bottom:6px;
-  }
-  .info-block .value{ font-size:1.02rem; }
-  table.hours{ width:100%; border-collapse:collapse; font-size:0.9rem; }
-  table.hours td{ padding:9px 0; border-bottom:1px solid var(--grid-line); color:var(--text-mid); }
-  table.hours td:last-child{ text-align:right; color:var(--text-hi); font-family:'JetBrains Mono', monospace; font-size:0.85rem; }
-  table.hours tr.today td{ color:var(--signal); }
-  table.hours tr.today td:last-child{ color:var(--signal); }
-
-  .map-frame{
-    border-radius:var(--radius); overflow:hidden; border:1px solid var(--line-hairline);
-    aspect-ratio: 4/3; background:var(--bg-2);
-  }
-  .map-frame iframe{ width:100%; height:100%; border:0; filter: grayscale(0.3) invert(0.92) contrast(0.9); }
-
-  /* ---------- CONTACTO / FOOTER ---------- */
-  .contact-cta{
-    background: linear-gradient(135deg, var(--bg-2), var(--panel));
-    border:1px solid var(--line-hairline); border-radius:16px;
-    padding:48px; text-align:center;
-  }
-  .contact-cta h2{ font-size:clamp(1.5rem,3vw,2rem); margin-bottom:14px; }
-  .contact-cta p{ color:var(--text-mid); max-width:480px; margin:0 auto 28px; }
-  .contact-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-
-  footer{ padding:36px 0; border-top:1px solid var(--line-hairline); }
-  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-  .footer-row .fbrand{ font-weight:700; font-family:'Space Grotesk', sans-serif; }
-  .footer-links{ display:flex; gap:22px; font-size:0.85rem; color:var(--text-dim); }
-  .footer-links a{ text-decoration:none; }
-  .footer-links a:hover{ color:var(--text-hi); }
-  .footer-note{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--text-dim); margin-top:14px; }
-
-  /* whatsapp floating */
-  .wa-float{
-    position:fixed; bottom:22px; right:22px; z-index:60;
-    width:56px; height:56px; border-radius:50%;
-    background:var(--signal); display:flex; align-items:center; justify-content:center;
-    box-shadow:0 8px 24px var(--signal-dim);
-    transition:transform 0.2s;
-  }
-  .wa-float:hover{ transform:scale(1.06); }
-  .wa-float svg{ width:26px; height:26px; }
-</style>
+  </script>
 </head>
 <body>
-
-<header>
-  <div class="wrap nav">
-    <a href="#top" class="brand">
-      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="1" y="1" width="38" height="38" rx="9" stroke="#31d6a8" stroke-width="1.6"/>
-        <path d="M12 20h4l2-6 4 12 2-6h4" stroke="#31d6a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>STG<small>REPARACIÓN DE PC Y CONSOLAS</small></span>
-    </a>
-    <nav class="links mobile-hide">
-      <a href="#servicios">Servicios</a>
-      <a href="#diagnostico">Reparación de joysticks</a>
-      <a href="#proceso">Cómo trabajamos</a>
-      <a href="#zona">Zona y horarios</a>
-    </nav>
-    <a class="cta-btn" href="https://wa.me/541124047058" target="_blank" rel="noopener">
-      WhatsApp →
-    </a>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero" style="border-top:none; padding-top:64px;">
-    <div class="wrap" style="max-width:760px;">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> BARRIO CARDENAL SAMORÉ · CABA</div>
-        <h1>Tu PC, notebook o consola.<br>Diagnosticada <span class="accent">de verdad</span>, no adivinada.</h1>
-        <p class="lede">Reparación y mantenimiento de PC de escritorio y notebooks, armado a medida, y service especializado en consolas PlayStation y Xbox — incluida la reparación de joysticks (drift, flex y conectores de carga).</p>
-        <div class="hero-actions">
-          <a class="cta-btn" href="https://wa.me/541124047058" target="_blank" rel="noopener">Coordinar por WhatsApp →</a>
-          <a class="cta-btn ghost" href="#zona">Ver ubicación y horarios</a>
-        </div>
-        <div class="trust-row">
-          <span>Abierto desde <strong>diciembre 2023</strong></span>
-          <span>Atención con <strong>coordinación previa</strong></span>
-          <span><strong>Lun a sáb</strong>, horarios abajo ↓</span>
-        </div>
+  <header class="topline">
+    <div class="shell topline-inner">
+      <a class="brand" href="#inicio" aria-label="STG, inicio">
+        <span class="brand-mark">STG</span>
+        <span class="brand-copy"><strong>STG / TALLER</strong><small>REPARACIÓN · VILLA LUGANO</small></span>
+      </a>
+      <nav class="navlinks" id="navlinks" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="nav-cta" href="https://wa.me/541124047058?text=Hola%20STG%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n." target="_blank" rel="noopener">Consultar falla ↗</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       </div>
-
     </div>
-  </section>
+  </header>
 
-  <section id="servicios">
-    <div class="wrap">
-      <div class="section-tag">Servicios</div>
-      <h2 class="section-title">Todo lo que entra al taller, sale funcionando</h2>
-      <p class="section-sub">Trabajo con PC de escritorio, notebooks, consolas y sus periféricos. Estos son los servicios habituales.</p>
-
-      <div class="svc-grid">
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <h3>Armado de PC</h3>
-          <p>Armado a medida según uso y presupuesto, con componentes elegidos para lo que necesitás.</p>
+  <main id="inicio">
+    <div class="shell hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker mono">Servicio técnico · Barrio Samoré · CABA</div>
+          <h1>Reparación de consolas, <em>joysticks</em> y PC.</h1>
+          <p class="hero-copy">HDMI, drift, fallas de encendido, limpieza térmica y diagnóstico de hardware. Trabajamos sobre el equipo y te pasamos el presupuesto antes de reparar.</p>
+          <div class="hero-actions">
+            <a class="button button-green" href="https://wa.me/541124047058?text=Hola%20STG%2C%20necesito%20consultar%20por%20la%20reparaci%C3%B3n%20de%20un%20equipo." target="_blank" rel="noopener">Consultar por WhatsApp ↗</a>
+            <a class="button button-outline" href="https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/" target="_blank" rel="noopener">Cómo llegar ↗</a>
+          </div>
+          <div class="hero-note">
+            <span><b>01</b> Diagnóstico previo</span>
+            <span><b>02</b> Presupuesto aprobado</span>
+            <span><b>03</b> Atención con turno</span>
+          </div>
         </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H4z" stroke="currentColor" stroke-width="1.5"/><path d="M2 19h20l-2-4H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          <h3>Notebooks</h3>
-          <p>Diagnóstico de hardware, mantenimiento preventivo, limpieza interna y actualizaciones.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="9" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="12.5" r="1.4" fill="currentColor"/><circle cx="17" cy="11" r="1" fill="currentColor"/><circle cx="19" cy="13" r="1" fill="currentColor"/></svg>
-          <h3>Consolas PlayStation y Xbox</h3>
-          <p>Service técnico especializado, con experiencia puntual en joysticks originales.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <h3>Joysticks PS4, PS5 y Xbox</h3>
-          <p>Drift de analógicos, fallas de botones y flex, problemas de carga y conectores.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
-          <h3>Mantenimiento general</h3>
-          <p>Cambio de pasta térmica y metal líquido, limpieza y optimización de PC y notebooks.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><path d="M9 3h6l1 4h3v4l-4 1v6H9v-6l-4-1V7h3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-          <h3>Diagnóstico técnico</h3>
-          <p>Evaluación previa antes de reparar, para saber exactamente qué falla y qué se necesita.</p>
+        <div class="bench-photo">
+          <div class="photo-placeholder">
+            <strong>Acá va una foto real de la mesa de trabajo.</strong>
+            <span>Microscopio · placa · estación de soldado · banco de pruebas</span>
+          </div>
+          <div class="photo-stamp">Taller STG / registro real</div>
         </div>
       </div>
     </div>
-  </section>
+    <div class="ticker"><div class="shell ticker-inner">
+      <span>PS4 / PS5</span><span><b>•</b></span><span>XBOX ONE / SERIES</span><span><b>•</b></span><span>DUALSENSE / DUALSHOCK</span><span><b>•</b></span><span>PC / NOTEBOOK</span><span><b>•</b></span><span>HDMI / DRIFT / THERMAL</span>
+    </div></div>
 
-  <section id="diagnostico">
-    <div class="wrap">
-      <div class="section-tag">Nuestra especialidad</div>
-      <h2 class="section-title">El drift no se soluciona golpeando el joystick</h2>
-      <p class="section-sub">La mayoría de las fallas de mando tienen un origen puntual. Así identificamos el problema antes de abrir el control.</p>
-      <div class="diag-list" style="max-width:640px;">
-        <div class="diag-item">
-          <span class="tag">01</span>
-          <div class="txt"><strong>Drift de analógicos</strong><span>Desgaste del módulo o del potenciómetro interno</span></div>
+    <section class="content" id="servicios">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-index mono">01 / Servicios<span>Qué reparamos</span></div>
+          <div><h2>La falla concreta, no una lista de palabras.</h2><p class="section-intro">Estos son los trabajos habituales del taller. La reparación depende del diagnóstico y del estado de cada equipo.</p></div>
         </div>
-        <div class="diag-item">
-          <span class="tag">02</span>
-          <div class="txt"><strong>Fallas de botones y flex</strong><span>Cable flex dañado o botones que no responden</span></div>
-        </div>
-        <div class="diag-item">
-          <span class="tag">03</span>
-          <div class="txt"><strong>Problemas de carga y conectores</strong><span>Puerto USB-C o conector interno flojo o roto</span></div>
-        </div>
-        <div class="diag-item">
-          <span class="tag">04</span>
-          <div class="txt"><strong>Reemplazo de módulos analógicos</strong><span>Cuando el desgaste ya no tiene arreglo parcial</span></div>
+        <div class="service-layout">
+          <aside class="service-aside">
+            <span class="mono">Ingreso al taller</span>
+            <h3 style="font:700 2.6rem/.95 var(--display);text-transform:uppercase;margin:12px 0">Consolas.<br>Mandos.<br>Computadoras.</h3>
+            <p>PS4, PS5, Xbox One, Series S/X, controles originales y PC de escritorio o notebooks.</p>
+            <div class="triage" id="triaje">
+              <h3>Contanos qué falla</h3>
+              <label for="equipo">Equipo</label>
+              <select id="equipo">
+                <option>PS5</option><option>PS4</option><option>Xbox One</option><option>Xbox Series S/X</option><option>Joystick</option><option>PC</option><option>Notebook</option>
+              </select>
+              <label for="falla">Problema</label>
+              <select id="falla">
+                <option>No enciende</option><option>Se calienta / se apaga</option><option>HDMI / sin señal</option><option>Drift</option><option>No carga</option><option>Lectura de disco</option><option>Otra falla</option>
+              </select>
+              <button id="sendTriage" type="button">Consultar esta falla por WhatsApp ↗</button>
+              <small>Se abre WhatsApp con el equipo y el problema seleccionados.</small>
+            </div>
+          </aside>
+          <div>
+            <div class="service-group">
+              <div class="service-title"><h3>Consolas</h3><span class="mono">01—04</span></div>
+              <ul class="service-list">
+                <li><div><strong>Puerto HDMI</strong><br>Cambio de conector roto, dañado o sin señal.</div></li>
+                <li><div><strong>Mantenimiento preventivo</strong><br>Limpieza profunda y renovación de interfaz térmica. En PS5, revisión del sistema de metal líquido cuando corresponde.</div></li>
+                <li><div><strong>Encendido y alimentación</strong><br>Diagnóstico de fuentes, cortocircuitos y consolas que no encienden.</div></li>
+                <li><div><strong>Lectora y disco</strong><br>Evaluación de fallas de lectura y mecanismos.</div></li>
+              </ul>
+            </div>
+            <div class="service-group">
+              <div class="service-title"><h3>Joysticks</h3><span class="mono">05—07</span></div>
+              <ul class="service-list">
+                <li><div><strong>Drift</strong><br>Cambio de potenciómetros o módulos analógicos según el estado del mando.</div></li>
+                <li><div><strong>Puertos y baterías</strong><br>Reparación de USB-C / micro-USB, reemplazo de batería y fallas de carga.</div></li>
+                <li><div><strong>Botones y membranas</strong><br>Revisión de flex, membranas, gatillos y botones que no responden.</div></li>
+              </ul>
+            </div>
+            <div class="service-group">
+              <div class="service-title"><h3>PC y notebooks</h3><span class="mono">08—10</span></div>
+              <ul class="service-list">
+                <li><div><strong>Armado y actualización</strong><br>Instalación de SSD, RAM y clonación de sistema para conservar los datos cuando es viable.</div></li>
+                <li><div><strong>Temperatura y mantenimiento</strong><br>Limpieza interna y cambio de pasta térmica.</div></li>
+                <li><div><strong>Diagnóstico de hardware y sistema</strong><br>Evaluación de componentes, fallas de arranque y problemas de sistema operativo.</div></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="proceso">
-    <div class="wrap">
-      <div class="section-tag">Cómo trabajamos</div>
-      <h2 class="section-title">De la consulta a la entrega</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">01 / Coordinación</span>
-          <h3>Escribís por WhatsApp</h3>
-          <p>Contás la falla y coordinamos día y horario de atención.</p>
+    <section class="content process" id="proceso">
+      <div class="shell process-grid">
+        <div>
+          <div class="section-index mono">02 / Proceso</div>
+          <h2>Sabés qué pasa con tu equipo antes de decidir.</h2>
+          <p class="process-lead">No se hace ningún trabajo sin explicar la falla y confirmar el presupuesto. La visita al taller se coordina previamente por WhatsApp.</p>
         </div>
-        <div class="step">
-          <span class="step-num">02 / Diagnóstico</span>
-          <h3>Revisamos el equipo</h3>
-          <p>Identificamos el origen real del problema antes de presupuestar.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">03 / Reparación</span>
-          <h3>Con tu aprobación</h3>
-          <p>Confirmás el presupuesto y reparamos o armamos lo que necesitás.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">04 / Entrega</span>
-          <h3>Retirás tu equipo</h3>
-          <p>Te avisamos apenas está listo, dentro del horario de atención.</p>
+        <div class="steps">
+          <article class="step"><div class="step-no">01</div><div><h3>Escribís por WhatsApp</h3><p>Mandás el modelo y contás qué hace o qué dejó de hacer el equipo. Una foto o video puede ayudar.</p></div></article>
+          <article class="step"><div class="step-no">02</div><div><h3>Coordinamos el ingreso</h3><p>Traés el equipo a Villa Lugano, Barrio Samoré, con turno previo.</p></div></article>
+          <article class="step"><div class="step-no">03</div><div><h3>Diagnóstico y presupuesto</h3><p>Te explicamos qué encontramos, el costo y el tiempo estimado. Si no aceptás, no se repara.</p></div></article>
+          <article class="step"><div class="step-no">04</div><div><h3>Prueba y entrega</h3><p>Probamos el trabajo antes de entregar y se informa la garantía correspondiente por escrito.</p></div></article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="zona">
-    <div class="wrap zone-grid">
-      <div>
-        <div class="section-tag">Zona y horarios</div>
-        <h2 class="section-title">Barrio Cardenal Samoré, CABA</h2>
-
-        <div class="info-block">
-          <div class="label">Dirección</div>
-          <div class="value">Av. Castañares 4781, Torre 4C — C1439, CABA</div>
+    <section class="content" id="trabajos">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-index mono">03 / Trabajos<span>Registro del banco</span></div>
+          <div><h2>Reparaciones hechas en el taller.</h2><p class="section-intro">Esta sección se completa con fotos propias: placas, conectores, suciedad retirada y pruebas. Sin imágenes de catálogo.</p></div>
         </div>
-        <div class="info-block">
-          <div class="label">Área de servicio</div>
-          <div class="value">Barrio Cardenal Samoré y zona aledaña</div>
-        </div>
-
-        <table class="hours">
-          <tr><td>Lunes</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Martes</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Miércoles</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Jueves</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Viernes</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Sábado</td><td>09:00 – 14:00</td></tr>
-          <tr><td>Domingo</td><td>Cerrado</td></tr>
-        </table>
-      </div>
-
-      <div>
-        <div class="map-frame">
-          <iframe
-            src="https://www.google.com/maps?q=STG+Reparaci%C3%B3n+de+PC+y+Consolas,+Av.+Casta%C3%B1ares+4781,+CABA&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            title="Mapa de ubicación STG - Reparación de PC y Consolas"></iframe>
-        </div>
-        <a class="cta-btn ghost" style="margin-top:16px; width:100%; justify-content:center;"
-           href="https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/data=!4m15!1m8!3m7!1s0x95bcc95ce52f1101:0x1a16ecb0e51d96e7!2sAv.+Casta%C3%B1ares+4781,+C1439+Comuna+8,+Cdad.+Aut%C3%B3noma+de+Buenos+Aires!3b1!8m2!3d-34.666317!4d-58.472336!16s%2Fg%2F11zkmpbb3d!3m5!1s0x95bcc9dc2e5faa3b:0xc3eee3e7f44d9784!8m2!3d-34.6662491!4d-58.4724287!16s%2Fg%2F11lcs9cslt?entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D"
-           target="_blank" rel="noopener">
-           Ver reseñas en Google Maps →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto" style="border-top:1px solid var(--line-hairline);">
-    <div class="wrap">
-      <div class="contact-cta">
-        <h2>¿Tu equipo necesita una revisión?</h2>
-        <p>Contame qué le pasa y coordinamos el diagnóstico. Sin vueltas, por WhatsApp.</p>
-        <div class="contact-actions">
-          <a class="cta-btn" href="https://wa.me/541124047058" target="_blank" rel="noopener">Escribir por WhatsApp →</a>
-          <a class="cta-btn ghost" href="tel:01124047058">Llamar: 011 2404-7058</a>
+        <div class="cases-layout">
+          <div>
+            <div class="case-placeholder"><strong>Antes y después de un mantenimiento.</strong></div>
+            <div class="case-copy"><span class="mono">Caso 001 / Consola</span><h3>Equipo con temperatura elevada</h3><p>Foto del disipador antes y después de la limpieza, junto con el detalle del mantenimiento realizado.</p></div>
+          </div>
+          <div>
+            <div class="case-placeholder"><strong>Detalle de microsoldadura bajo aumento.</strong></div>
+            <div class="case-copy"><span class="mono">Caso 002 / HDMI</span><h3>Conector reemplazado</h3><p>Foto del puerto dañado y del conector nuevo ya soldado, con una breve descripción de la falla inicial.</p></div>
+          </div>
         </div>
       </div>
+    </section>
+
+    <section class="content" id="preguntas">
+      <div class="shell faq-wrap">
+        <div>
+          <div class="section-index mono">04 / Preguntas frecuentes</div>
+          <h2>Antes de traer el equipo.</h2>
+          <p class="faq-location-note">Los valores y plazos dependen de la falla, el modelo y la disponibilidad de repuestos. Consultá por WhatsApp con esos datos.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>¿Cuánto sale el diagnóstico?</summary><p>El costo del diagnóstico se informa al coordinar el ingreso, antes de que dejes el equipo. No se inicia una reparación sin tu aprobación.</p></details>
+          <details><summary>¿Cuánto tardan las reparaciones?</summary><p>Un mantenimiento puede resolverse en el día o dentro de las 24–48 horas según la agenda y el estado del equipo. Los trabajos de microsoldadura dependen de la complejidad y del repuesto disponible.</p></details>
+          <details><summary>¿Hay que dejar seña?</summary><p>Se confirma al coordinar el trabajo, especialmente cuando hace falta pedir un repuesto. Consultá antes de acercarte.</p></details>
+          <details><summary>¿Qué garantía tienen los arreglos?</summary><p>La garantía se entrega por escrito y corresponde al trabajo realizado y al componente intervenido. Las condiciones se informan junto con el presupuesto.</p></details>
+          <details><summary>¿Atienden por orden de llegada o con turno?</summary><p>La atención es únicamente con turno coordinado por WhatsApp. No hay recepción permanente sin aviso previo.</p></details>
+          <details><summary>¿Aceptan transferencia, Mercado Pago o efectivo?</summary><p>Consultá los medios de pago disponibles al momento de coordinar el trabajo.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="content reviews">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-index mono">05 / Reseñas<span>Google Maps</span></div>
+          <div><h2>Opiniones de clientes.</h2><p class="section-intro">Las reseñas se consultan directamente en la ficha de STG en Google. No publicamos testimonios recreados.</p></div>
+        </div>
+        <div class="review-row">
+          <div><div class="stars" aria-label="Reseñas de Google">★★★★★</div><p>Consultá las calificaciones y comentarios publicados en Google Maps.</p></div>
+          <a class="review-link" href="https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/" target="_blank" rel="noopener">Ver opiniones en Google ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="ubicacion">
+      <div class="shell location-grid">
+        <div>
+          <div class="section-index mono">06 / Ubicación y contacto</div>
+          <h2>Villa Lugano. Barrio Samoré.</h2>
+          <div class="location-data">
+            <div class="data-row"><span class="mono">Zona de atención</span><strong>Barrio Cardenal Samoré, Villa Lugano, CABA</strong></div>
+            <div class="data-row"><span class="mono">Modalidad</span><strong>Únicamente con turno coordinado por WhatsApp.</strong></div>
+            <div class="data-row"><span class="mono">WhatsApp / teléfono</span><strong>011 2404-7058</strong></div>
+            <div class="data-row"><span class="mono">Instagram</span><strong><a href="https://www.instagram.com/service_tec_garcia/" target="_blank" rel="noopener">@service_tec_garcia</a></strong></div>
+            <table class="hours" aria-label="Horarios de atención">
+              <tr><td>Lunes a viernes</td><td>18:30–22:00</td></tr>
+              <tr><td>Sábado</td><td>09:00–14:00</td></tr>
+              <tr><td>Domingo</td><td>Cerrado</td></tr>
+            </table>
+          </div>
+          <p class="faq-location-note">La dirección exacta se comparte al confirmar el turno.</p>
+          <p style="margin-top:22px"><a class="button button-green" href="https://wa.me/541124047058?text=Hola%20STG%2C%20quiero%20coordinar%20un%20turno%20para%20llevar%20un%20equipo." target="_blank" rel="noopener">Coordinar un turno ↗</a></p>
+        </div>
+        <div class="map-box">
+          <iframe title="Ubicación aproximada de STG en Barrio Cardenal Samoré, Villa Lugano" src="https://www.google.com/maps?q=STG+Reparaci%C3%B3n+de+PC+y+Consolas,+Villa+Lugano,+CABA&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <div class="footer-main">
+        <div><strong>STG / TALLER</strong><div class="mono" style="color:var(--muted)">Servicio técnico · Villa Lugano</div></div>
+        <div class="footer-links"><a href="https://wa.me/541124047058" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/service_tec_garcia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/" target="_blank" rel="noopener">Google Maps</a></div>
+      </div>
+      <div class="footer-note mono">Atención con turno previo · Barrio Cardenal Samoré · CABA</div>
     </div>
-  </section>
-</main>
+  </footer>
 
-<footer>
-  <div class="wrap footer-row">
-    <span class="fbrand">STG — Reparación de PC y Consolas</span>
-    <div class="footer-links">
-      <a href="https://wa.me/541124047058" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://www.instagram.com/service_tec_garcia/" target="_blank" rel="noopener">Instagram</a>
-      <a href="tel:01124047058">011 2404-7058</a>
-    </div>
-  </div>
-  <div class="wrap footer-note">Barrio Cardenal Samoré, CABA · Atención con coordinación previa por WhatsApp</div>
-</footer>
+  <a class="wa-float" href="https://wa.me/541124047058?text=Hola%20STG%2C%20necesito%20consultar%20por%20una%20reparaci%C3%B3n." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">WhatsApp ↗</a>
 
-<a class="wa-float" href="https://wa.me/541124047058" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 32 32" fill="#06231b"><path d="M16 2.9C8.8 2.9 2.9 8.7 2.9 16c0 2.5.7 4.8 1.9 6.9L3 29l6.3-1.7c2 .1.1 1.1 1.7 1.1h.1c7.2 0 13.1-5.8 13.1-13.1S23.2 2.9 16 2.9zm0 23.8h-.1c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.7 1 1-3.6-.3-.4c-1.1-1.8-1.7-3.8-1.7-5.9 0-6.2 5-11.2 11.2-11.2 3 0 5.8 1.2 7.9 3.3s3.3 4.9 3.3 7.9c0 6.2-5.1 11.2-11.3 11.2 0-.1 0 0 0 0zm6.1-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2s-.9 1.1-1.1 1.3c-.2.2-.4.2-.8.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.6-2-1.9-2.3-.2-.3 0-.5.1-.7.2-.2.3-.4.5-.6.2-.2.2-.4.3-.6.1-.2.1-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.6 2 .7.8.3 1.6.2 2.1.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
-</a>
-
-<script>
-  // Highlight today's row in the hours table for a small dose of "system status" honesty
-  document.addEventListener('DOMContentLoaded', () => {
-    const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-    const today = days[new Date().getDay()];
-    document.querySelectorAll('table.hours tr').forEach(row => {
-      if(row.firstElementChild && row.firstElementChild.textContent.trim() === today){
-        row.classList.add('today');
-      }
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navlinks = document.getElementById('navlinks');
+    menuToggle?.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
     });
-  });
-</script>
-
+    navlinks?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+      if (menuToggle) menuToggle.textContent = '☰';
+    }));
+    document.getElementById('sendTriage')?.addEventListener('click', () => {
+      const equipo = document.getElementById('equipo').value;
+      const falla = document.getElementById('falla').value;
+      const message = 'Hola STG, quiero consultar por una reparación. Equipo: ' + equipo + '. Falla: ' + falla + '.';
+      window.open('https://wa.me/541124047058?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    });
+  </script>
 </body>
 </html>
