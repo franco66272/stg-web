@@ -150,7 +150,7 @@
     .triage small { display: block; margin-top: 10px; color: var(--muted); }
     .faq-location-note { margin-top: 16px; color: var(--muted); font-size: .86rem; }
     @media (max-width: 850px) {
-      .navlinks { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 24px; background: var(--paper); border-bottom: 1px solid var(--ink); flex-direction: column; align-items: start; }
+      .navlinks { display: none; position: absolute; z-index: 20; top: 70px; left: 0; right: 0; padding: 18px 24px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: start; }
       .navlinks.open { display: flex; }
       .menu-toggle { display: inline-block; }
       .topline-inner { min-height: 70px; }
@@ -227,7 +227,6 @@
       </a>
       <nav class="navlinks" id="navlinks" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
-        <a href="#proceso">Cómo trabajamos</a>
         <a href="#proceso">Cómo trabajamos</a>
         <a href="#preguntas">Preguntas</a>
         <a href="#ubicacion">Ubicación</a>
