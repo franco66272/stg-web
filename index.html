@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"STG — Reparación de PC y consolas","telephone":"+541124047058","url":"https://wa.me/541124047058","areaServed":"Villa Lugano, Ciudad Autónoma de Buenos Aires","address":{"@type":"PostalAddress","streetAddress":"Av. Castañares 4781, Torre 4C","addressLocality":"Villa Lugano","addressRegion":"CABA","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"18:30","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"paymentAccepted":"Efectivo, transferencia bancaria, Mercado Pago"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"STG — Reparación de PC y consolas","telephone":"+541124047058","url":"https://wa.me/541124047058","areaServed":"Villa Lugano, Ciudad Autónoma de Buenos Aires","address":{"@type":"PostalAddress","streetAddress":"Av. Castañares 4781, Torre 4C","addressLocality":"Villa Lugano","addressRegion":"CABA","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"paymentAccepted":"Efectivo, transferencia bancaria, Mercado Pago"}</script>
 <style>
 :root{--bg:#242428;--bg2:#1c1c20;--tx:#f5f5f2;--tx2:#b5b5bb;--ln:#45454c;--ac:#2796d2;--wa:#247653;--paper:#f2f0ea;--ink:#1c1c20;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -249,7 +249,7 @@ nav.abierto{display:flex}
 <a class="tel" href="https://wa.me/541124047058">011 2404-7058</a>
 <a class="btn" href="https://wa.me/541124047058">Abrir WhatsApp</a>
 <table aria-label="Horarios de atención">
-<tr data-d="1,2,3,4,5"><td>Lunes a viernes</td><td>18:30 a 22:00</td></tr>
+<tr data-d="1,2,3,4,5"><td>Lunes a viernes</td><td>14:00 a 22:00</td></tr>
 <tr data-d="6"><td>Sábados</td><td>09:00 a 14:00</td></tr>
 <tr data-d="0"><td>Domingos</td><td>Cerrado</td></tr>
 </table>
@@ -286,11 +286,11 @@ var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires"
 var g=function(t){return p.filter(function(x){return x.type===t})[0].value};
 var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g("weekday")];
 var min=(parseInt(g("hour"),10)%24)*60+parseInt(g("minute"),10);
-var h=d===0?null:d===6?[540,840]:[1110,1320];
+var h=d===0?null:d===6?[540,840]:[840,1320];
 var on=h&&min>=h[0]&&min<h[1];
 var s=document.getElementById("estado");
 s.classList.toggle("on",!!on);
-s.lastChild.textContent=on?"Atendiendo con turno":(d===0?"Hoy cerrado":(h&&min<h[0]?"Hoy abrimos "+(d===6?"09:00":"18:30"):"Cerrado ahora"));
+s.lastChild.textContent=on?"Atendiendo con turno":(d===0?"Hoy cerrado":(h&&min<h[0]?"Hoy abrimos "+(d===6?"09:00":"14:00"):"Cerrado ahora"));
 [].forEach.call(document.querySelectorAll("tr[data-d]"),function(r){if(r.dataset.d.split(",").indexOf(String(d))>-1)r.className="hoy";});
 }catch(e){}
 })();
