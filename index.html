@@ -1,495 +1,299 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STG — Reparación de PC y Consolas | Barrio Cardenal Samoré, CABA</title>
-<meta name="description" content="Reparación de PC, notebooks, consolas y joysticks (drift, flex, carga). Armado de PC y mantenimiento. Barrio Cardenal Samoré, CABA. Coordiná por WhatsApp.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STG — Reparación de PC y consolas en Villa Lugano</title>
+<meta name="claude:search" content="Sitio de un servicio técnico de PC, notebooks, PlayStation, Xbox y joysticks en Villa Lugano, Buenos Aires. Un botón grande en forma de globo de chat lleva a WhatsApp, y hay servicios, proceso de reparación, horarios y preguntas frecuentes. Estética de taller en grafito con acento azul.">
+<meta name="description" content="Servicio técnico en Villa Lugano, CABA. Diagnóstico gratuito, sin seña y 3 meses de garantía. Consolas, joysticks, PC y notebooks. Atención con turno por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"STG — Reparación de PC y consolas","telephone":"+541124047058","url":"https://wa.me/541124047058","areaServed":"Villa Lugano, Ciudad Autónoma de Buenos Aires","address":{"@type":"PostalAddress","streetAddress":"Av. Castañares 4781, Torre 4C","addressLocality":"Villa Lugano","addressRegion":"CABA","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"18:30","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"paymentAccepted":"Efectivo, transferencia bancaria, Mercado Pago"}</script>
 <style>
-  :root{
-    --bg-0:#0b1f2e;
-    --bg-1:#0e2233;
-    --bg-2:#123048;
-    --panel:#153a55;
-    --grid-line: rgba(140, 190, 214, 0.08);
-    --text-hi:#eaf4f8;
-    --text-mid:#a9c4d4;
-    --text-dim:#5f7f92;
-    --signal:#31d6a8;
-    --signal-dim: rgba(49, 214, 168, 0.15);
-    --warn:#ffb54a;
-    --warn-dim: rgba(255, 181, 74, 0.15);
-    --fault:#ff6b6b;
-    --line-hairline: rgba(140, 190, 214, 0.18);
-    --radius: 10px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
-  body{
-    background:
-      linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-0)),
-      repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 48px),
-      repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 48px);
-    color: var(--text-hi);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  a{color:inherit;}
-  .mono{font-family:'JetBrains Mono', monospace;}
-  h1,h2,h3{font-family:'Space Grotesk', sans-serif;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+:root{--bg:#242428;--bg2:#1c1c20;--tx:#f5f5f2;--tx2:#b5b5bb;--ln:#45454c;--ac:#2796d2;--wa:#247653;--paper:#f2f0ea;--ink:#1c1c20;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:-.005em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--tx2)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.4rem;border-radius:3px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:#2c8c63}
+.btn.alt{background:transparent;border:1.5px solid var(--ln);color:var(--tx)}
+.btn.alt:hover{border-color:var(--ac)}
 
-  /* focus visibility */
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--signal);
-    outline-offset:3px;
-  }
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(28,28,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:1.5rem;min-height:64px}
+.logo{display:block;width:76px;color:var(--tx)}
+.logo svg{display:block;width:100%;height:auto}
+.logo path{fill:currentColor}
+nav{margin-left:auto;display:flex;gap:1.6rem;align-items:center}
+nav a{text-decoration:none;color:var(--tx2);font-size:.95rem}
+nav a:hover{color:var(--tx)}
+.menu{display:none;margin-left:auto;background:none;border:1.5px solid var(--ln);color:var(--tx);padding:.5rem .8rem;border-radius:3px;font:inherit;cursor:pointer}
+.estado{display:inline-flex;align-items:center;gap:.5rem}
+.estado i{width:.6rem;height:.6rem;border-radius:50%;background:#6b6b73}
+.estado.on i{background:#3fbf86}
 
-  /* ---------- HEADER ---------- */
-  header{
-    position:sticky; top:0; z-index:50;
-    background: rgba(11,31,46,0.85);
-    backdrop-filter: blur(10px);
-    border-bottom:1px solid var(--line-hairline);
-  }
-  .nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 0;
-  }
-  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; letter-spacing:0.02em;}
-  .brand-mark{width:34px; height:34px; flex-shrink:0;}
-  .brand small{display:block; font-family:'JetBrains Mono', monospace; font-weight:400; font-size:0.65rem; color:var(--text-dim); letter-spacing:0.08em;}
-  nav.links{display:flex; gap:28px; font-size:0.92rem; color:var(--text-mid);}
-  nav.links a{text-decoration:none; transition:color 0.15s;}
-  nav.links a:hover{color:var(--text-hi);}
-  .cta-btn{
-    display:inline-flex; align-items:center; gap:8px;
-    background: var(--signal); color:#06231b; font-weight:600; font-size:0.9rem;
-    padding:10px 18px; border-radius:8px; text-decoration:none;
-    border:1px solid var(--signal);
-    transition: transform 0.15s, box-shadow 0.15s;
-    white-space:nowrap;
-  }
-  .cta-btn:hover{ transform:translateY(-1px); box-shadow:0 6px 20px var(--signal-dim); }
-  .cta-btn.ghost{
-    background:transparent; color:var(--text-hi); border:1px solid var(--line-hairline);
-  }
-  .cta-btn.ghost:hover{ border-color:var(--signal); color:var(--signal); box-shadow:none; }
-  .mobile-hide{display:flex;}
-  @media (max-width:760px){ .mobile-hide{display:none;} }
+/* hero */
+.hero{padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2.5rem,6vw,4.5rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+h1{font-size:clamp(3.4rem,9.2vw,8rem)}
+h1 span{display:block;color:var(--tx2)}
+.lead{max-width:34rem;color:var(--tx2);margin:1.6rem 0 2rem;font-size:1.15rem}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
 
-  /* ---------- HERO ---------- */
-  .hero{ padding:64px 0 40px; }
-  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:start; }
-  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+/* botón de WhatsApp en forma de globo de chat */
+.llamar{position:relative;display:block;text-decoration:none;background:var(--wa);color:#fff;border-radius:22px 22px 22px 4px;padding:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.6rem;animation:latido 2.6s ease-out infinite}
+.llamar::after{content:"";position:absolute;left:0;bottom:-1.1rem;border:solid transparent;border-width:1.1rem 1.4rem 0 0;border-top-color:var(--wa);border-right-color:var(--wa)}
+.llamar small{display:block;font-size:1.05rem;opacity:.92;max-width:20rem}
+.llamar strong{display:block;font:800 clamp(2.6rem,6vw,4.4rem)/.95 "Barlow Condensed",sans-serif;margin:.5rem 0 1rem}
+.llamar em{display:inline-block;font-style:normal;font-weight:700;background:#fff;color:var(--wa);padding:.75rem 1.3rem;border-radius:999px}
+.llamar:hover{background:#2c8c63}
+.llamar:focus-visible{outline-color:#fff}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(63,191,134,.55)}70%,100%{box-shadow:0 0 0 22px rgba(63,191,134,0)}}
 
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'JetBrains Mono', monospace; font-size:0.75rem; letter-spacing:0.08em;
-    color: var(--signal); border:1px solid rgba(49,214,168,0.35); background:var(--signal-dim);
-    padding:6px 12px; border-radius:100px; margin-bottom:22px;
-  }
-  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px var(--signal);}
+.donde{display:block;margin-top:2rem;padding-left:1rem;border-left:4px solid var(--ac);text-decoration:none;max-width:30rem}
+.donde b{display:block;font:800 clamp(1.7rem,3.4vw,2.3rem)/1.05 "Barlow Condensed",sans-serif}
+.donde:hover b{color:var(--ac)}
+.dir{margin:0 0 1.8rem}
+.dir strong{display:block;font:800 clamp(2.2rem,5vw,3.4rem)/1 "Barlow Condensed",sans-serif;margin:.3rem 0 .2rem}
+.dir span.l{display:block;color:var(--tx2);margin-bottom:1rem}
+.rlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;margin-top:1.6rem}
+.rlist:empty{display:none}
+.rev{border-left:3px solid var(--ac);padding:.2rem 0 .2rem 1rem}
+.rev img{display:block;width:100%;height:11rem;object-fit:cover;margin-bottom:.8rem;border-radius:2px}
+.rev p{margin:.3rem 0;color:var(--tx2)}
+/* garantías */
+.reglas{border-block:1px solid var(--ln);background:var(--bg2)}
+.reglas ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.reglas li{padding:1.5rem 1.4rem 1.5rem 0;border-right:1px solid var(--ln)}
+.reglas li+li{padding-left:1.4rem}
+.reglas li:last-child{border:0}
+.reglas b{display:block;font:800 clamp(1.6rem,3vw,2.3rem)/1 "Barlow Condensed",sans-serif;margin-bottom:.35rem}
+.reglas span{color:var(--tx2);font-size:.95rem}
 
-  h1{
-    font-size:clamp(2.2rem, 4.6vw, 3.5rem);
-    line-height:1.06; font-weight:700; letter-spacing:-0.01em;
-    margin-bottom:20px;
-  }
-  h1 .accent{color:var(--signal);}
-  .lede{ color:var(--text-mid); font-size:1.08rem; max-width:520px; margin-bottom:30px; }
-  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px; }
-  .trust-row{ display:flex; gap:26px; flex-wrap:wrap; font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--text-dim); }
-  .trust-row strong{ color:var(--text-hi); font-weight:600; }
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(2rem,5vw,5rem)}
+h2.big{font-size:clamp(2.6rem,6vw,4.6rem)}
+.split>div>p{color:var(--tx2);max-width:26rem;margin-top:1.1rem}
 
-  /* ---------- TICKET PANEL (signature-adjacent, hero) ---------- */
-  .ticket{
-    background: var(--panel);
-    border:1px solid var(--line-hairline);
-    border-radius: var(--radius);
-    overflow:hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-  }
-  .ticket-head{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:14px 18px; border-bottom:1px dashed var(--line-hairline);
-    font-family:'JetBrains Mono', monospace; font-size:0.72rem; letter-spacing:0.06em; color:var(--text-dim);
-  }
-  .ticket-head .live{ color:var(--signal); display:flex; align-items:center; gap:6px;}
-  .ticket-head .live .dot{width:6px;height:6px;border-radius:50%;background:var(--signal); animation:pulse 1.8s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
-  .ticket-body{ padding:18px; }
-  .ticket-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:10px 0; border-bottom:1px solid var(--grid-line);
-    font-size:0.85rem;
-  }
-  .ticket-row:last-child{border-bottom:none;}
-  .ticket-row .label{ color:var(--text-dim); font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em;}
-  .ticket-row .val{ color:var(--text-hi); font-weight:500; text-align:right; }
-  .status-pill{
-    font-family:'JetBrains Mono', monospace; font-size:0.68rem; font-weight:600;
-    padding:3px 9px; border-radius:100px; letter-spacing:0.04em;
-  }
-  .status-pill.ok{ background:var(--signal-dim); color:var(--signal); }
-  .status-pill.wait{ background:var(--warn-dim); color:var(--warn); }
-  .ticket-foot{
-    padding:16px 18px; border-top:1px solid var(--line-hairline);
-    display:flex; gap:10px;
-  }
-  .ticket-foot .cta-btn{ flex:1; justify-content:center; }
+/* servicios */
+.fila{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.5rem;padding:1.7rem 0;border-top:1px solid var(--ln)}
+.fila:last-of-type{border-bottom:1px solid var(--ln)}
+.fila h3{font-size:clamp(2rem,4vw,3rem)}
+.fila p{margin:0;color:var(--tx2)}
+.fila p b{color:var(--tx);font-weight:500}
+.mas{margin-top:1.4rem;max-width:34rem}
+.mas a{color:var(--ac)}
 
-  /* ---------- SECTIONS shared ---------- */
-  section{ padding:78px 0; border-top:1px solid var(--line-hairline); }
-  .section-tag{
-    font-family:'JetBrains Mono', monospace; font-size:0.75rem; letter-spacing:0.1em; color:var(--text-dim);
-    text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:10px;
-  }
-  .section-tag::before{content:''; width:22px; height:1px; background:var(--text-dim);}
-  .section-title{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:700; margin-bottom:14px; max-width:640px;}
-  .section-sub{ color:var(--text-mid); max-width:560px; margin-bottom:44px; }
+/* proceso */
+.proceso{background:var(--bg2);border-block:1px solid var(--ln)}
+ol.pasos{list-style:none;margin:0;padding:0 0 0 2rem;border-left:2px solid var(--ac);counter-reset:p}
+ol.pasos li{position:relative;padding:0 0 1.9rem;counter-increment:p}
+ol.pasos li:last-child{padding-bottom:0}
+ol.pasos li::before{content:counter(p);position:absolute;left:calc(-2rem - 1.05rem);top:.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--bg2);border:2px solid var(--ac);display:grid;place-items:center;font:500 .8rem "IBM Plex Mono",monospace}
+ol.pasos h3{font-size:1.6rem;margin-bottom:.25rem}
+ol.pasos p{margin:0;color:var(--tx2);max-width:36rem}
 
-  /* ---------- SERVICIOS ---------- */
-  .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  @media (max-width:860px){ .svc-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:560px){ .svc-grid{grid-template-columns:1fr;} }
-  .svc-card{
-    background:var(--bg-2); border:1px solid var(--line-hairline); border-radius:var(--radius);
-    padding:22px; transition:border-color 0.2s, transform 0.2s;
-  }
-  .svc-card:hover{ border-color:var(--signal); transform:translateY(-3px); }
-  .svc-icon{ width:38px; height:38px; margin-bottom:16px; color:var(--signal); }
-  .svc-card h3{ font-size:1.02rem; margin-bottom:8px; }
-  .svc-card p{ color:var(--text-mid); font-size:0.88rem; }
+/* reseñas / faq */
+.resenas{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;border:1.5px solid var(--ln);padding:clamp(1.5rem,4vw,2.6rem)}
+.resenas h2{font-size:clamp(2rem,4.5vw,3.2rem);max-width:30rem}
+details{border-top:1px solid var(--ln)}
+details:last-of-type{border-bottom:1px solid var(--ln)}
+summary{cursor:pointer;list-style:none;padding:1.15rem 2.5rem 1.15rem 0;font-weight:500;font-size:1.1rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:.3rem;top:.95rem;font:400 1.6rem "IBM Plex Mono",monospace;color:var(--ac);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 1.2rem;color:var(--tx2);max-width:38rem}
 
-  /* ---------- DIAGNOSTIC SIGNATURE ---------- */
-  .diag-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
-  @media (max-width:900px){ .diag-wrap{grid-template-columns:1fr;} }
-  .diag-list{ display:flex; flex-direction:column; gap:2px; }
-  .diag-item{
-    display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:8px;
-    border:1px solid transparent; cursor:default; transition:background 0.2s, border-color 0.2s;
-  }
-  .diag-item:hover{ background:var(--bg-2); border-color:var(--line-hairline); }
-  .diag-item .tag{
-    font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:var(--bg-0);
-    background:var(--signal); width:34px; height:22px; border-radius:4px;
-    display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;
-  }
-  .diag-item .txt strong{ display:block; font-size:0.95rem; font-weight:600; }
-  .diag-item .txt span{ color:var(--text-dim); font-size:0.82rem; }
+/* contacto */
+.contacto{background:var(--bg2);border-top:1px solid var(--ln)}
+table{border-collapse:collapse;width:100%;max-width:30rem;margin:1.2rem 0 1.6rem}
+td{padding:.7rem 0;border-bottom:1px solid var(--ln)}
+td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.92rem}
+tr.hoy td{color:var(--ac);font-weight:500}
+.tel{font:800 clamp(2.4rem,6vw,4rem)/1 "Barlow Condensed",sans-serif;text-decoration:none;display:block;margin:.3rem 0 1rem}
+footer{padding:1.6rem 0 6rem;color:var(--tx2);font-size:.88rem;border-top:1px solid var(--ln)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
 
-  .schematic-box{
-    background:var(--bg-2); border:1px solid var(--line-hairline); border-radius:var(--radius);
-    padding:24px; position:relative;
-  }
-  .schematic-box svg{ width:100%; height:auto; display:block; }
-  .schem-caption{
-    margin-top:14px; font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--text-dim);
-    display:flex; justify-content:space-between;
-  }
+.flota{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.45);border-radius:999px;padding:.85rem 1.3rem}
 
-  /* ---------- PROCESO ---------- */
-  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-  @media (max-width:900px){ .steps{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
-  .step{ position:relative; padding-top:8px; }
-  .step-num{
-    font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--signal);
-    display:block; margin-bottom:10px;
-  }
-  .step h3{ font-size:1rem; margin-bottom:8px; }
-  .step p{ color:var(--text-mid); font-size:0.86rem; }
-  .steps .step:not(:last-child)::after{
-    content:''; position:absolute; top:14px; right:-10px; width:20px; height:1px;
-    background:var(--line-hairline);
-    display:none;
-  }
-  @media (min-width:901px){ .steps .step:not(:last-child)::after{display:block;} }
-
-  /* ---------- ZONA / HORARIO ---------- */
-  .zone-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
-  @media (max-width:900px){ .zone-grid{grid-template-columns:1fr;} }
-  .info-block{ margin-bottom:26px; }
-  .info-block .label{
-    font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase;
-    color:var(--text-dim); letter-spacing:0.06em; margin-bottom:6px;
-  }
-  .info-block .value{ font-size:1.02rem; }
-  table.hours{ width:100%; border-collapse:collapse; font-size:0.9rem; }
-  table.hours td{ padding:9px 0; border-bottom:1px solid var(--grid-line); color:var(--text-mid); }
-  table.hours td:last-child{ text-align:right; color:var(--text-hi); font-family:'JetBrains Mono', monospace; font-size:0.85rem; }
-  table.hours tr.today td{ color:var(--signal); }
-  table.hours tr.today td:last-child{ color:var(--signal); }
-
-  .map-frame{
-    border-radius:var(--radius); overflow:hidden; border:1px solid var(--line-hairline);
-    aspect-ratio: 4/3; background:var(--bg-2);
-  }
-  .map-frame iframe{ width:100%; height:100%; border:0; filter: grayscale(0.3) invert(0.92) contrast(0.9); }
-
-  /* ---------- CONTACTO / FOOTER ---------- */
-  .contact-cta{
-    background: linear-gradient(135deg, var(--bg-2), var(--panel));
-    border:1px solid var(--line-hairline); border-radius:16px;
-    padding:48px; text-align:center;
-  }
-  .contact-cta h2{ font-size:clamp(1.5rem,3vw,2rem); margin-bottom:14px; }
-  .contact-cta p{ color:var(--text-mid); max-width:480px; margin:0 auto 28px; }
-  .contact-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-
-  footer{ padding:36px 0; border-top:1px solid var(--line-hairline); }
-  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-  .footer-row .fbrand{ font-weight:700; font-family:'Space Grotesk', sans-serif; }
-  .footer-links{ display:flex; gap:22px; font-size:0.85rem; color:var(--text-dim); }
-  .footer-links a{ text-decoration:none; }
-  .footer-links a:hover{ color:var(--text-hi); }
-  .footer-note{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--text-dim); margin-top:14px; }
-
-  /* whatsapp floating */
-  .wa-float{
-    position:fixed; bottom:22px; right:22px; z-index:60;
-    width:56px; height:56px; border-radius:50%;
-    background:var(--signal); display:flex; align-items:center; justify-content:center;
-    box-shadow:0 8px 24px var(--signal-dim);
-    transition:transform 0.2s;
-  }
-  .wa-float:hover{ transform:scale(1.06); }
-  .wa-float svg{ width:26px; height:26px; }
+@media (max-width:900px){
+.hero .wrap,.split{grid-template-columns:1fr}
+.reglas ul{grid-template-columns:1fr 1fr}
+.reglas li{border-right:0;border-bottom:1px solid var(--ln);padding-left:0!important}
+.reglas li:nth-child(odd){border-right:1px solid var(--ln)}
+.reglas li:nth-child(even){padding-left:1.2rem!important}
+.reglas li:nth-last-child(-n+2){border-bottom:0}
+.fila{grid-template-columns:1fr;gap:.6rem}
+.menu{display:block}
+nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg2);border-bottom:1px solid var(--ln);flex-direction:column;align-items:flex-start;padding:1.2rem 1.25rem;gap:1rem}
+nav.abierto{display:flex}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="wrap nav">
-    <a href="#top" class="brand">
-      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="1" y="1" width="38" height="38" rx="9" stroke="#31d6a8" stroke-width="1.6"/>
-        <path d="M12 20h4l2-6 4 12 2-6h4" stroke="#31d6a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>STG<small>REPARACIÓN DE PC Y CONSOLAS</small></span>
-    </a>
-    <nav class="links mobile-hide">
-      <a href="#servicios">Servicios</a>
-      <a href="#diagnostico">Reparación de joysticks</a>
-      <a href="#proceso">Cómo trabajamos</a>
-      <a href="#zona">Zona y horarios</a>
-    </nav>
-    <a class="cta-btn" href="https://wa.me/541124047058" target="_blank" rel="noopener">
-      WhatsApp →
-    </a>
-  </div>
+<div class="wrap">
+<a class="logo" href="#inicio" aria-label="STG, ir al inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1121 687" role="img" aria-label="Logotipo STG"><path d="M 599,514 L 600,545 L 638,544 L 638,514 Z M 806,511 L 806,541 L 845,541 L 845,511 Z M 623,394 L 628,406 L 628,430 L 626,439 L 621,449 L 622,453 L 626,454 L 634,447 L 704,448 L 704,635 L 698,642 L 698,647 L 708,645 L 748,645 L 756,647 L 756,641 L 751,635 L 751,448 L 818,447 L 825,451 L 830,450 L 825,433 L 825,402 L 829,394 Z M 443,391 L 431,397 L 427,397 L 406,410 L 390,433 L 386,447 L 386,455 L 384,457 L 384,481 L 386,482 L 385,489 L 387,490 L 390,501 L 393,505 L 392,506 L 407,525 L 425,535 L 428,534 L 429,536 L 450,540 L 474,542 L 484,541 L 486,543 L 516,547 L 524,556 L 525,572 L 519,583 L 508,591 L 493,594 L 471,594 L 454,592 L 448,589 L 443,590 L 442,588 L 430,584 L 429,582 L 428,583 L 416,574 L 409,566 L 404,566 L 390,581 L 379,601 L 376,603 L 374,608 L 374,616 L 380,621 L 388,624 L 390,627 L 391,626 L 403,634 L 405,633 L 406,635 L 417,638 L 420,641 L 423,640 L 428,643 L 455,647 L 457,649 L 503,649 L 504,647 L 506,648 L 508,646 L 521,643 L 525,640 L 527,641 L 529,638 L 540,633 L 558,616 L 569,599 L 568,598 L 571,593 L 575,575 L 575,551 L 571,530 L 563,516 L 549,504 L 547,505 L 535,497 L 533,498 L 532,496 L 516,490 L 514,491 L 512,489 L 497,487 L 451,488 L 444,485 L 438,479 L 435,471 L 435,461 L 437,455 L 447,446 L 459,444 L 461,442 L 487,442 L 489,444 L 506,446 L 521,451 L 534,459 L 542,467 L 549,467 L 555,460 L 560,448 L 576,426 L 575,420 L 573,417 L 566,416 L 538,401 L 505,390 L 455,389 L 445,392 Z M 910,412 L 888,435 L 889,436 L 880,447 L 881,448 L 879,449 L 876,459 L 871,465 L 871,471 L 868,478 L 867,488 L 865,489 L 863,504 L 864,548 L 866,549 L 865,554 L 867,555 L 872,575 L 874,576 L 878,588 L 881,590 L 880,591 L 884,595 L 887,602 L 910,625 L 927,634 L 929,637 L 930,636 L 931,638 L 944,642 L 948,645 L 973,649 L 996,650 L 997,648 L 1020,645 L 1021,643 L 1023,644 L 1024,642 L 1035,639 L 1038,636 L 1040,637 L 1040,635 L 1051,630 L 1058,630 L 1070,637 L 1076,645 L 1084,646 L 1079,632 L 1078,619 L 1078,512 L 1082,500 L 975,500 L 975,505 L 981,516 L 981,527 L 975,553 L 981,553 L 985,550 L 1035,550 L 1033,556 L 1031,557 L 1031,581 L 1017,590 L 1004,593 L 1003,595 L 979,596 L 966,594 L 942,581 L 934,572 L 932,572 L 927,563 L 924,561 L 920,550 L 917,547 L 913,528 L 913,506 L 917,487 L 919,486 L 918,485 L 920,484 L 924,473 L 928,470 L 932,463 L 935,462 L 936,459 L 947,450 L 955,447 L 956,445 L 958,446 L 961,443 L 972,440 L 997,438 L 998,440 L 1016,443 L 1019,446 L 1020,445 L 1041,458 L 1051,467 L 1069,438 L 1079,427 L 1080,422 L 1066,414 L 1063,410 L 1034,395 L 1012,389 L 1009,390 L 1008,388 L 1000,389 L 999,387 L 976,387 L 975,389 L 967,388 L 966,390 L 963,389 L 938,395 Z M 550,196 L 544,199 L 535,208 L 532,214 L 531,232 L 533,239 L 543,251 L 550,255 L 572,255 L 579,251 L 587,243 L 592,231 L 592,219 L 590,218 L 587,207 L 579,199 L 568,195 Z M 307,184 L 301,189 L 291,193 L 290,197 L 304,224 L 307,226 L 317,226 L 327,220 L 328,213 L 310,184 Z M 474,178 L 473,180 L 470,179 L 463,183 L 452,196 L 450,203 L 451,220 L 458,231 L 470,239 L 487,240 L 498,235 L 509,222 L 511,215 L 510,198 L 508,197 L 509,196 L 507,195 L 506,191 L 498,183 L 491,179 Z M 573,119 L 561,129 L 557,136 L 556,154 L 562,167 L 573,176 L 580,178 L 594,178 L 603,175 L 613,166 L 617,158 L 618,141 L 615,132 L 605,121 L 599,118 L 580,117 Z M 501,101 L 500,103 L 489,106 L 481,114 L 478,125 L 476,126 L 478,143 L 481,150 L 489,158 L 496,162 L 518,162 L 525,158 L 535,146 L 537,139 L 536,121 L 533,114 L 525,106 L 514,103 L 513,101 Z M 249,84 L 236,91 L 225,102 L 222,108 L 219,122 L 221,137 L 226,151 L 239,166 L 257,175 L 271,176 L 293,168 L 302,160 L 306,153 L 311,136 L 311,123 L 305,105 L 297,95 L 278,84 L 271,82 Z M 248,107 L 254,112 L 254,119 L 248,127 L 240,128 L 236,124 L 236,116 L 241,109 Z M 654,92 L 640,77 L 621,62 L 600,50 L 575,41 L 547,36 L 513,36 L 480,44 L 462,52 L 442,65 L 417,85 L 352,125 L 335,133 L 335,145 L 328,165 L 328,174 L 340,180 L 349,189 L 356,205 L 354,222 L 348,234 L 335,246 L 316,253 L 305,253 L 298,251 L 287,244 L 277,233 L 272,212 L 266,202 L 248,197 L 241,192 L 236,191 L 208,209 L 157,237 L 129,247 L 106,260 L 89,273 L 65,299 L 49,328 L 40,357 L 36,383 L 39,422 L 45,442 L 59,470 L 70,485 L 94,508 L 116,522 L 129,528 L 167,537 L 196,537 L 227,531 L 245,524 L 263,514 L 287,493 L 307,467 L 315,453 L 321,433 L 327,426 L 413,375 L 442,360 L 458,349 L 466,346 L 497,326 L 502,325 L 527,330 L 549,329 L 579,324 L 599,317 L 612,310 L 631,297 L 647,281 L 660,264 L 676,229 L 683,199 L 683,166 L 677,136 L 664,107 Z M 354,309 L 361,315 L 362,325 L 355,348 L 352,365 L 346,373 L 342,375 L 334,375 L 325,366 L 325,360 L 329,350 L 334,325 L 337,316 L 342,311 Z M 142,304 L 158,302 L 165,305 L 170,311 L 189,347 L 193,347 L 235,322 L 240,322 L 246,324 L 252,329 L 267,353 L 269,366 L 266,374 L 244,389 L 222,400 L 225,410 L 245,443 L 245,447 L 240,458 L 224,471 L 211,476 L 202,476 L 197,474 L 190,467 L 171,432 L 166,433 L 128,455 L 122,456 L 116,454 L 106,445 L 91,419 L 92,409 L 100,400 L 111,395 L 139,377 L 135,368 L 119,344 L 115,331 L 118,321 L 129,311 Z M 411,275 L 417,278 L 422,285 L 418,304 L 409,334 L 403,340 L 393,341 L 388,338 L 383,331 L 386,317 L 389,312 L 393,288 L 396,281 L 400,277 Z M 527,65 L 554,66 L 576,71 L 607,87 L 624,103 L 637,121 L 647,146 L 652,168 L 651,192 L 645,219 L 634,242 L 625,254 L 611,268 L 593,281 L 579,288 L 558,295 L 540,298 L 505,296 L 483,288 L 465,277 L 450,263 L 435,244 L 423,221 L 417,196 L 417,172 L 421,151 L 432,126 L 442,111 L 462,91 L 479,80 L 498,71 Z" fill="#ffffff" fill-rule="evenodd"/></svg></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menú</button>
+<nav id="nav" aria-label="Principal">
+<a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#preguntas">Preguntas</a><a href="#contacto">Turnos y horarios</a>
+<span class="estado mono" id="estado"><i></i><span>Horarios abajo</span></span>
+</nav>
+</div>
 </header>
 
-<main id="top">
-  <section class="hero" style="border-top:none; padding-top:64px;">
-    <div class="wrap" style="max-width:760px;">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> BARRIO CARDENAL SAMORÉ · CABA</div>
-        <h1>Tu PC, notebook o consola.<br>Diagnosticada <span class="accent">de verdad</span>, no adivinada.</h1>
-        <p class="lede">Reparación y mantenimiento de PC de escritorio y notebooks, armado a medida, y service especializado en consolas PlayStation y Xbox — incluida la reparación de joysticks (drift, flex y conectores de carga).</p>
-        <div class="hero-actions">
-          <a class="cta-btn" href="https://wa.me/541124047058" target="_blank" rel="noopener">Coordinar por WhatsApp →</a>
-          <a class="cta-btn ghost" href="#zona">Ver ubicación y horarios</a>
-        </div>
-        <div class="trust-row">
-          <span>Abierto desde <strong>diciembre 2023</strong></span>
-          <span>Atención con <strong>coordinación previa</strong></span>
-          <span><strong>Lun a sáb</strong>, horarios abajo ↓</span>
-        </div>
-      </div>
+<main id="inicio">
+<div class="hero">
+<div class="wrap">
+<div>
+<h1>Si no prende, no da imagen o no carga <span>lo revisamos con vos.</span></h1>
+<p class="lead">Servicio técnico de PC, notebooks, consolas y joysticks en Villa Lugano. El diagnóstico es gratuito y no pedimos seña para empezar.</p>
+<div class="acts">
+<a class="btn alt" href="#servicios">Qué reparamos</a>
+</div>
+<a class="donde" href="https://www.google.com/maps/search/?api=1&query=Av.+Casta%C3%B1ares+4781+Villa+Lugano+CABA" target="_blank" rel="noopener"><span class="mono">Dónde estamos</span><b>Av. Castañares 4781, Torre 4C</b>Villa Lugano, CABA. Ver en Google Maps</a>
+</div>
 
-    </div>
-  </section>
+<div>
+<a class="llamar" href="https://wa.me/541124047058" target="_blank" rel="noopener"><small>¿Tu equipo tiene un problema?</small><strong>Escribinos por WhatsApp</strong><em>Abrir el chat</em></a>
+<p class="mono">Saludanos y contanos qué le pasa. Te respondemos ahí y coordinamos el turno.</p>
+</div>
+</div>
+</div>
 
-  <section id="servicios">
-    <div class="wrap">
-      <div class="section-tag">Servicios</div>
-      <h2 class="section-title">Todo lo que entra al taller, sale funcionando</h2>
-      <p class="section-sub">Trabajo con PC de escritorio, notebooks, consolas y sus periféricos. Estos son los servicios habituales.</p>
+<div class="reglas">
+<div class="wrap">
+<ul>
+<li><b>Diagnóstico gratuito</b><span>Sabés qué tiene antes de decidir.</span></li>
+<li><b>Sin seña</b><span>No pagás nada para que empecemos.</span></li>
+<li><b>3 meses de garantía</b><span>Sobre el trabajo realizado.</span></li>
+<li><b>Efectivo, transferencia o Mercado Pago</b><span>Elegís cómo pagar.</span></li>
+</ul>
+</div>
+</div>
 
-      <div class="svc-grid">
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <h3>Armado de PC</h3>
-          <p>Armado a medida según uso y presupuesto, con componentes elegidos para lo que necesitás.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H4z" stroke="currentColor" stroke-width="1.5"/><path d="M2 19h20l-2-4H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          <h3>Notebooks</h3>
-          <p>Diagnóstico de hardware, mantenimiento preventivo, limpieza interna y actualizaciones.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="9" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="12.5" r="1.4" fill="currentColor"/><circle cx="17" cy="11" r="1" fill="currentColor"/><circle cx="19" cy="13" r="1" fill="currentColor"/></svg>
-          <h3>Consolas PlayStation y Xbox</h3>
-          <p>Service técnico especializado, con experiencia puntual en joysticks originales.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <h3>Joysticks PS4, PS5 y Xbox</h3>
-          <p>Drift de analógicos, fallas de botones y flex, problemas de carga y conectores.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
-          <h3>Mantenimiento general</h3>
-          <p>Cambio de pasta térmica y metal líquido, limpieza y optimización de PC y notebooks.</p>
-        </div>
-        <div class="svc-card">
-          <svg class="svc-icon" viewBox="0 0 24 24" fill="none"><path d="M9 3h6l1 4h3v4l-4 1v6H9v-6l-4-1V7h3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-          <h3>Diagnóstico técnico</h3>
-          <p>Evaluación previa antes de reparar, para saber exactamente qué falla y qué se necesita.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="servicios">
+<div class="wrap split">
+<div>
+<h2 class="big">Qué arreglamos</h2>
+<p>Estos son los trabajos más habituales. El servicio es más amplio: si tu problema no aparece acá, consultanos.</p>
+</div>
+<div>
+<div class="fila"><h3>Consolas</h3><p>Reparación de <b>PlayStation y Xbox</b>, incluyendo fallas de hardware y problemas eléctricos o electrónicos. También instalación y resolución de problemas de software.</p></div>
+<div class="fila"><h3>Joysticks</h3><p>Reparación de joysticks de consola y PC.</p></div>
+<div class="fila"><h3>PC y notebooks</h3><p>Reparación de hardware, mantenimiento y limpieza, y soluciones a problemas de software.</p></div>
+<div class="fila"><h3>Armado y software</h3><p>Armado, configuración y actualización de PC. Instalación y configuración de programas y sistemas en PC y consolas.</p></div>
+<p class="mas">¿No encontrás tu caso? <a href="https://wa.me/541124047058">Escribinos por WhatsApp</a> y te decimos si lo podemos ver.</p>
+</div>
+</div>
+</section>
 
-  <section id="diagnostico">
-    <div class="wrap">
-      <div class="section-tag">Nuestra especialidad</div>
-      <h2 class="section-title">El drift no se soluciona golpeando el joystick</h2>
-      <p class="section-sub">La mayoría de las fallas de mando tienen un origen puntual. Así identificamos el problema antes de abrir el control.</p>
-      <div class="diag-list" style="max-width:640px;">
-        <div class="diag-item">
-          <span class="tag">01</span>
-          <div class="txt"><strong>Drift de analógicos</strong><span>Desgaste del módulo o del potenciómetro interno</span></div>
-        </div>
-        <div class="diag-item">
-          <span class="tag">02</span>
-          <div class="txt"><strong>Fallas de botones y flex</strong><span>Cable flex dañado o botones que no responden</span></div>
-        </div>
-        <div class="diag-item">
-          <span class="tag">03</span>
-          <div class="txt"><strong>Problemas de carga y conectores</strong><span>Puerto USB-C o conector interno flojo o roto</span></div>
-        </div>
-        <div class="diag-item">
-          <span class="tag">04</span>
-          <div class="txt"><strong>Reemplazo de módulos analógicos</strong><span>Cuando el desgaste ya no tiene arreglo parcial</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="proceso" id="proceso">
+<div class="wrap split">
+<div>
+<h2 class="big">Cómo trabajamos</h2>
+<p>Seis pasos, siempre en el mismo orden. Nada se repara sin que vos lo apruebes.</p>
+</div>
+<ol class="pasos">
+<li><h3>Recepción</h3><p>Coordinamos el turno por WhatsApp y recibimos el equipo.</p></li>
+<li><h3>Diagnóstico</h3><p>Revisamos qué falla tiene. No tiene costo.</p></li>
+<li><h3>Presupuesto</h3><p>Te contamos qué hay que hacer y cuánto sale.</p></li>
+<li><h3>Aprobación</h3><p>Decidís si seguimos. Si no, no pasa nada.</p></li>
+<li><h3>Reparación</h3><p>Hacemos el trabajo aprobado.</p></li>
+<li><h3>Entrega</h3><p>Retirás el equipo con 3 meses de garantía sobre el trabajo realizado.</p></li>
+</ol>
+</div>
+</section>
 
-  <section id="proceso">
-    <div class="wrap">
-      <div class="section-tag">Cómo trabajamos</div>
-      <h2 class="section-title">De la consulta a la entrega</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">01 / Coordinación</span>
-          <h3>Escribís por WhatsApp</h3>
-          <p>Contás la falla y coordinamos día y horario de atención.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">02 / Diagnóstico</span>
-          <h3>Revisamos el equipo</h3>
-          <p>Identificamos el origen real del problema antes de presupuestar.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">03 / Reparación</span>
-          <h3>Con tu aprobación</h3>
-          <p>Confirmás el presupuesto y reparamos o armamos lo que necesitás.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">04 / Entrega</span>
-          <h3>Retirás tu equipo</h3>
-          <p>Te avisamos apenas está listo, dentro del horario de atención.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section>
+<div class="wrap">
+<div class="resenas">
+<h2>Lo que dicen quienes ya vinieron</h2>
+<a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=STG+Reparaci%C3%B3n+de+PC+y+consolas+Av.+Casta%C3%B1ares+4781+Villa+Lugano" target="_blank" rel="noopener">Ver todas en Google</a>
+</div>
+<div class="rlist" id="rlist"></div>
+</div>
+</section>
 
-  <section id="zona">
-    <div class="wrap zone-grid">
-      <div>
-        <div class="section-tag">Zona y horarios</div>
-        <h2 class="section-title">Barrio Cardenal Samoré, CABA</h2>
+<section id="preguntas" style="padding-top:0">
+<div class="wrap split">
+<div><h2 class="big">Preguntas frecuentes</h2></div>
+<div>
+<details><summary>¿Cuánto cuesta el diagnóstico?</summary><p>Nada. El diagnóstico es gratuito.</p></details>
+<details><summary>¿Piden seña?</summary><p>No. No se solicita seña para iniciar reparaciones.</p></details>
+<details><summary>¿Puedo ir sin avisar?</summary><p>No. Atendemos únicamente con turno previo, que se coordina por WhatsApp.</p></details>
+<details><summary>¿Qué garantía tiene la reparación?</summary><p>3 meses sobre el trabajo realizado.</p></details>
+<details><summary>¿Cómo se paga?</summary><p>En efectivo, por transferencia bancaria o con Mercado Pago.</p></details>
+<details><summary>¿Dónde están?</summary><p>En Av. Castañares 4781, Torre 4C, barrio Cardenal Samoré, Villa Lugano, CABA. Atendemos solo con turno previo por WhatsApp.</p></details>
+</div>
+</div>
+</section>
 
-        <div class="info-block">
-          <div class="label">Dirección</div>
-          <div class="value">Av. Castañares 4781, Torre 4C — C1439, CABA</div>
-        </div>
-        <div class="info-block">
-          <div class="label">Área de servicio</div>
-          <div class="value">Barrio Cardenal Samoré y zona aledaña</div>
-        </div>
-
-        <table class="hours">
-          <tr><td>Lunes</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Martes</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Miércoles</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Jueves</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Viernes</td><td>18:30 – 22:00</td></tr>
-          <tr><td>Sábado</td><td>09:00 – 14:00</td></tr>
-          <tr><td>Domingo</td><td>Cerrado</td></tr>
-        </table>
-      </div>
-
-      <div>
-        <div class="map-frame">
-          <iframe
-            src="https://www.google.com/maps?q=STG+Reparaci%C3%B3n+de+PC+y+Consolas,+Av.+Casta%C3%B1ares+4781,+CABA&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            title="Mapa de ubicación STG - Reparación de PC y Consolas"></iframe>
-        </div>
-        <a class="cta-btn ghost" style="margin-top:16px; width:100%; justify-content:center;"
-           href="https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/data=!4m15!1m8!3m7!1s0x95bcc95ce52f1101:0x1a16ecb0e51d96e7!2sAv.+Casta%C3%B1ares+4781,+C1439+Comuna+8,+Cdad.+Aut%C3%B3noma+de+Buenos+Aires!3b1!8m2!3d-34.666317!4d-58.472336!16s%2Fg%2F11zkmpbb3d!3m5!1s0x95bcc9dc2e5faa3b:0xc3eee3e7f44d9784!8m2!3d-34.6662491!4d-58.4724287!16s%2Fg%2F11lcs9cslt?entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D"
-           target="_blank" rel="noopener">
-           Ver reseñas en Google Maps →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto" style="border-top:1px solid var(--line-hairline);">
-    <div class="wrap">
-      <div class="contact-cta">
-        <h2>¿Tu equipo necesita una revisión?</h2>
-        <p>Contame qué le pasa y coordinamos el diagnóstico. Sin vueltas, por WhatsApp.</p>
-        <div class="contact-actions">
-          <a class="cta-btn" href="https://wa.me/541124047058" target="_blank" rel="noopener">Escribir por WhatsApp →</a>
-          <a class="cta-btn ghost" href="tel:01124047058">Llamar: 011 2404-7058</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="contacto" id="contacto">
+<div class="wrap split">
+<div>
+<h2 class="big">Pedí tu turno</h2>
+<p>Escribinos por WhatsApp, contanos qué le pasa al equipo y coordinamos día y hora.</p>
+</div>
+<div>
+<div class="dir"><span class="mono">Dónde estamos</span><strong>Av. Castañares 4781, Torre 4C</strong><span class="l">Villa Lugano, CABA. Atendemos solo con turno previo.</span><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Av.+Casta%C3%B1ares+4781+Villa+Lugano+CABA" target="_blank" rel="noopener">Cómo llegar</a></div>
+<a class="tel" href="https://wa.me/541124047058">011 2404-7058</a>
+<a class="btn" href="https://wa.me/541124047058">Abrir WhatsApp</a>
+<table aria-label="Horarios de atención">
+<tr data-d="1,2,3,4,5"><td>Lunes a viernes</td><td>18:30 a 22:00</td></tr>
+<tr data-d="6"><td>Sábados</td><td>09:00 a 14:00</td></tr>
+<tr data-d="0"><td>Domingos</td><td>Cerrado</td></tr>
+</table>
+<p class="mono">Atención solo con turno previo coordinado por WhatsApp. Barrio Cardenal Samoré.</p>
+</div>
+</div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap footer-row">
-    <span class="fbrand">STG — Reparación de PC y Consolas</span>
-    <div class="footer-links">
-      <a href="https://wa.me/541124047058" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://www.instagram.com/service_tec_garcia/" target="_blank" rel="noopener">Instagram</a>
-      <a href="tel:01124047058">011 2404-7058</a>
-    </div>
-  </div>
-  <div class="wrap footer-note">Barrio Cardenal Samoré, CABA · Atención con coordinación previa por WhatsApp</div>
-</footer>
-
-<a class="wa-float" href="https://wa.me/541124047058" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 32 32" fill="#06231b"><path d="M16 2.9C8.8 2.9 2.9 8.7 2.9 16c0 2.5.7 4.8 1.9 6.9L3 29l6.3-1.7c2 .1.1 1.1 1.7 1.1h.1c7.2 0 13.1-5.8 13.1-13.1S23.2 2.9 16 2.9zm0 23.8h-.1c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.7 1 1-3.6-.3-.4c-1.1-1.8-1.7-3.8-1.7-5.9 0-6.2 5-11.2 11.2-11.2 3 0 5.8 1.2 7.9 3.3s3.3 4.9 3.3 7.9c0 6.2-5.1 11.2-11.3 11.2 0-.1 0 0 0 0zm6.1-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2s-.9 1.1-1.1 1.3c-.2.2-.4.2-.8.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.6-2-1.9-2.3-.2-.3 0-.5.1-.7.2-.2.3-.4.5-.6.2-.2.2-.4.3-.6.1-.2.1-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.6 2 .7.8.3 1.6.2 2.1.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
-</a>
+<footer><div class="wrap"><span>STG — Reparación de PC y consolas</span><span>Av. Castañares 4781, Torre 4C, Villa Lugano, CABA</span></div></footer>
+<a class="btn flota" href="https://wa.me/541124047058" aria-label="Escribir por WhatsApp">WhatsApp</a>
 
 <script>
-  // Highlight today's row in the hours table for a small dose of "system status" honesty
-  document.addEventListener('DOMContentLoaded', () => {
-    const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-    const today = days[new Date().getDay()];
-    document.querySelectorAll('table.hours tr').forEach(row => {
-      if(row.firstElementChild && row.firstElementChild.textContent.trim() === today){
-        row.classList.add('today');
-      }
-    });
-  });
-</script>
+(function(){
+/* reseñas destacadas: completar con reseñas reales (n=nombre, t=texto, img=foto opcional, archivo local o data URI) */
+var RESENAS=[];
+var rl=document.getElementById("rlist");
+RESENAS.forEach(function(r){
+var a=document.createElement("article");a.className="rev";
+if(r.img){var i=document.createElement("img");i.src=r.img;i.alt="Foto enviada por "+r.n;i.loading="lazy";a.appendChild(i);}
+var p=document.createElement("p");p.textContent=r.t;a.appendChild(p);
+var m=document.createElement("p");m.className="mono";m.textContent=r.n+", en Google";a.appendChild(m);
+rl.appendChild(a);
+});
 
+/* menú móvil */
+var b=document.querySelector(".menu"),nav=document.getElementById("nav");
+b.addEventListener("click",function(){var o=nav.classList.toggle("abierto");b.setAttribute("aria-expanded",o);});
+nav.addEventListener("click",function(e){if(e.target.tagName==="A"){nav.classList.remove("abierto");b.setAttribute("aria-expanded","false");}});
+
+/* estado según hora de Buenos Aires */
+try{
+var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+var g=function(t){return p.filter(function(x){return x.type===t})[0].value};
+var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g("weekday")];
+var min=(parseInt(g("hour"),10)%24)*60+parseInt(g("minute"),10);
+var h=d===0?null:d===6?[540,840]:[1110,1320];
+var on=h&&min>=h[0]&&min<h[1];
+var s=document.getElementById("estado");
+s.classList.toggle("on",!!on);
+s.lastChild.textContent=on?"Atendiendo con turno":(d===0?"Hoy cerrado":(h&&min<h[0]?"Hoy abrimos "+(d===6?"09:00":"18:30"):"Cerrado ahora"));
+[].forEach.call(document.querySelectorAll("tr[data-d]"),function(r){if(r.dataset.d.split(",").indexOf(String(d))>-1)r.className="hoy";});
+}catch(e){}
+})();
+</script>
 </body>
 </html>
