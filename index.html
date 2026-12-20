@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STG — Reparación de consolas, joysticks y PC en Villa Lugano</title>
-  <meta name="description" content="Reparación de PS4, PS5, Xbox, joysticks y PC en Barrio Cardenal Samoré, Villa Lugano. HDMI, drift, mantenimiento, microsoldadura y diagnóstico con presupuesto previo.">
-  <meta name="theme-color" content="#f2efe8">
+  <meta name="description" content="Servicio técnico integral en Villa Lugano: reparación de consolas, joysticks, PC y notebooks, hardware, software, mantenimiento, armado y actualización de equipos. Diagnóstico gratuito y garantía de 3 meses.">
+  <meta name="theme-color" content="#242428">
   <meta property="og:type" content="website">
   <meta property="og:title" content="STG — Reparación de consolas, joysticks y PC">
   <meta property="og:description" content="Servicio técnico en Villa Lugano. Contanos qué falla y coordinamos el ingreso al taller.">
-  <meta property="og:image" content="assets/stg-social.webp">
+  <meta property="og:image" content="">
   <meta property="og:locale" content="es_AR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f2efe8;
-      --paper-dark: #e8e3d9;
-      --ink: #202321;
-      --muted: #666b66;
-      --line: #c9c7bf;
-      --orange: #d65b2f;
+      --paper: #242428;
+      --paper-dark: #1c1c20;
+      --ink: #f5f5f2;
+      --muted: #b5b5bb;
+      --line: #45454c;
+      --orange: #2796d2;
       --green: #247653;
-      --white: #fffefa;
+      --white: #ffffff;
       --mono: "IBM Plex Mono", monospace;
       --body: "DM Sans", sans-serif;
       --display: "Barlow Condensed", Impact, sans-serif;
@@ -50,12 +50,12 @@
     .nav-cta:hover, .button-green:hover { background: #195b3e; }
     .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; padding: 8px 11px; }
     .hero { padding: 58px 0 50px; }
-    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: clamp(30px, 6vw, 78px); align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 850px); gap: 0; align-items: center; }
     .kicker { display: flex; align-items: center; gap: 11px; color: var(--orange); margin-bottom: 22px; }
     .kicker:before { content: ""; width: 34px; height: 2px; background: var(--orange); }
     h1 { max-width: 700px; margin: 0; font: 800 clamp(3.3rem, 7.5vw, 6.5rem)/.88 var(--display); letter-spacing: -.025em; text-transform: uppercase; }
     h1 em { color: var(--orange); font-style: normal; }
-    .hero-copy { max-width: 530px; margin: 24px 0 25px; color: #4e544f; font-size: 1.03rem; }
+    .hero-copy { max-width: 530px; margin: 24px 0 25px; color: #c4c4ca; font-size: 1.03rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; text-decoration: none; font-weight: 700; font-size: .88rem; border: 1px solid var(--ink); }
     .button-green { background: var(--green); color: white; border-color: var(--green); }
@@ -71,9 +71,9 @@
     .photo-placeholder span { max-width: 260px; font: 500 .68rem var(--mono); }
     .photo-stamp { position: absolute; right: 16px; bottom: 16px; padding: 9px 12px; background: var(--orange); color: white; font: 500 .62rem var(--mono); text-transform: uppercase; }
     .ticker { background: var(--ink); color: var(--paper); overflow: hidden; }
-    .ticker-inner { display: flex; justify-content: space-between; gap: 22px; padding: 13px 0; white-space: nowrap; color: #d4d0c7; }
+    .ticker-inner { display: flex; justify-content: space-between; gap: 22px; padding: 13px 0; white-space: nowrap; color: #d7d7dc; }
     .ticker-inner span { font: 500 .65rem var(--mono); text-transform: uppercase; }
-    .ticker-inner b { color: #ef895f; font-weight: 500; }
+    .ticker-inner b { color: #58b9ed; font-weight: 500; }
     section.content { padding: 82px 0; border-bottom: 1px solid var(--line); }
     .section-head { display: grid; grid-template-columns: 170px 1fr; gap: 25px; margin-bottom: 40px; }
     .section-index { padding-top: 10px; color: var(--orange); }
@@ -90,7 +90,7 @@
     .service-title h3 { margin: 0; font: 700 2rem var(--display); text-transform: uppercase; }
     .service-title span { color: var(--orange); }
     .service-list { list-style: none; margin: 0; padding: 0; }
-    .service-list li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); color: #4f554f; }
+    .service-list li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); color: #c4c4ca; }
     .service-list li:before { content: "↳"; color: var(--orange); font: 600 1rem var(--mono); }
     .service-list strong { color: var(--ink); font-weight: 700; }
     .process { background: var(--paper-dark); }
@@ -181,7 +181,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "STG – Reparación de PC y Consolas",
-    "description": "Servicio técnico de consolas, joysticks, PC y notebooks en Barrio Cardenal Samoré, Villa Lugano, CABA.",
+    "description": "Servicio técnico integral de consolas, joysticks, PC y notebooks: reparación de hardware y software, mantenimiento, armado y actualización de equipos en Villa Lugano, CABA.",
     "telephone": "+54-11-2404-7058",
     "address": {
       "@type": "PostalAddress",
@@ -192,7 +192,6 @@
     },
     "areaServed": ["Villa Lugano", "Barrio Cardenal Samoré", "CABA"],
     "sameAs": [
-      "https://www.instagram.com/service_tec_garcia/",
       "https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/"
     ],
     "openingHoursSpecification": [
@@ -220,7 +219,7 @@
       </a>
       <nav class="navlinks" id="navlinks" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
-        <a href="#trabajos">Trabajos</a>
+        <a href="#proceso">Proceso</a>
         <a href="#preguntas">Preguntas</a>
         <a href="#ubicacion">Ubicación</a>
       </nav>
@@ -248,13 +247,6 @@
             <span><b>03</b> Atención con turno</span>
           </div>
         </div>
-        <div class="bench-photo">
-          <div class="photo-placeholder">
-            <strong>Acá va una foto real de la mesa de trabajo.</strong>
-            <span>Microscopio · placa · estación de soldado · banco de pruebas</span>
-          </div>
-          <div class="photo-stamp">Taller STG / registro real</div>
-        </div>
       </div>
     </div>
     <div class="ticker"><div class="shell ticker-inner">
@@ -265,22 +257,22 @@
       <div class="shell">
         <div class="section-head">
           <div class="section-index mono">01 / Servicios<span>Qué reparamos</span></div>
-          <div><h2>La falla concreta, no una lista de palabras.</h2><p class="section-intro">Estos son los trabajos habituales del taller. La reparación depende del diagnóstico y del estado de cada equipo.</p></div>
+          <div><h2>Servicio técnico integral.</h2><p class="section-intro">Trabajamos con consolas, joysticks, computadoras y notebooks. La lista de servicios no es cerrada: consultanos por cualquier falla, reparación, armado, actualización o problema de software.</p></div>
         </div>
         <div class="service-layout">
           <aside class="service-aside">
             <span class="mono">Ingreso al taller</span>
             <h3 style="font:700 2.6rem/.95 var(--display);text-transform:uppercase;margin:12px 0">Consolas.<br>Mandos.<br>Computadoras.</h3>
-            <p>PS4, PS5, Xbox One, Series S/X, controles originales y PC de escritorio o notebooks.</p>
+            <p>Reparación de hardware y software, mantenimiento, diagnóstico, armado y actualización de equipos. Atendemos una amplia variedad de marcas y modelos.</p>
             <div class="triage" id="triaje">
               <h3>Contanos qué falla</h3>
               <label for="equipo">Equipo</label>
               <select id="equipo">
-                <option>PS5</option><option>PS4</option><option>Xbox One</option><option>Xbox Series S/X</option><option>Joystick</option><option>PC</option><option>Notebook</option>
+                <option>PS5</option><option>PS4</option><option>Xbox One</option><option>Xbox Series S/X</option><option>Joystick</option><option>PC</option><option>Notebook</option><option>Armado / actualización de PC</option><option>Software de PC o consola</option>
               </select>
               <label for="falla">Problema</label>
               <select id="falla">
-                <option>No enciende</option><option>Se calienta / se apaga</option><option>HDMI / sin señal</option><option>Drift</option><option>No carga</option><option>Lectura de disco</option><option>Otra falla</option>
+                <option>No enciende</option><option>Se calienta / se apaga</option><option>HDMI / sin señal</option><option>Drift</option><option>No carga</option><option>Lectura de disco</option><option>Problema de software</option><option>Armado / actualización</option><option>Otra falla</option>
               </select>
               <button id="sendTriage" type="button">Consultar esta falla por WhatsApp ↗</button>
               <small>Se abre WhatsApp con el equipo y el problema seleccionados.</small>
@@ -312,6 +304,7 @@
                 <li><div><strong>Diagnóstico de hardware y sistema</strong><br>Evaluación de componentes, fallas de arranque y problemas de sistema operativo.</div></li>
               </ul>
             </div>
+            <div class="service-group"><div class="service-title"><h3>Armado y software</h3><span class="mono">11—12</span></div><ul class="service-list"><li><div><strong>Armado y configuración de PC</strong><br>Selección de componentes, armado, puesta a punto, actualizaciones y ampliaciones.</div></li><li><div><strong>Software en PC y consolas</strong><br>Instalación, configuración, recuperación y resolución de problemas de sistema y aplicaciones. Consultá por tu caso.</div></li></ul></div>
           </div>
         </div>
       </div>
@@ -333,25 +326,6 @@
       </div>
     </section>
 
-    <section class="content" id="trabajos">
-      <div class="shell">
-        <div class="section-head">
-          <div class="section-index mono">03 / Trabajos<span>Registro del banco</span></div>
-          <div><h2>Reparaciones hechas en el taller.</h2><p class="section-intro">Esta sección se completa con fotos propias: placas, conectores, suciedad retirada y pruebas. Sin imágenes de catálogo.</p></div>
-        </div>
-        <div class="cases-layout">
-          <div>
-            <div class="case-placeholder"><strong>Antes y después de un mantenimiento.</strong></div>
-            <div class="case-copy"><span class="mono">Caso 001 / Consola</span><h3>Equipo con temperatura elevada</h3><p>Foto del disipador antes y después de la limpieza, junto con el detalle del mantenimiento realizado.</p></div>
-          </div>
-          <div>
-            <div class="case-placeholder"><strong>Detalle de microsoldadura bajo aumento.</strong></div>
-            <div class="case-copy"><span class="mono">Caso 002 / HDMI</span><h3>Conector reemplazado</h3><p>Foto del puerto dañado y del conector nuevo ya soldado, con una breve descripción de la falla inicial.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="content" id="preguntas">
       <div class="shell faq-wrap">
         <div>
@@ -360,12 +334,12 @@
           <p class="faq-location-note">Los valores y plazos dependen de la falla, el modelo y la disponibilidad de repuestos. Consultá por WhatsApp con esos datos.</p>
         </div>
         <div class="faq-list">
-          <details><summary>¿Cuánto sale el diagnóstico?</summary><p>El costo del diagnóstico se informa al coordinar el ingreso, antes de que dejes el equipo. No se inicia una reparación sin tu aprobación.</p></details>
+          <details><summary>¿Cuánto sale el diagnóstico?</summary><p>El diagnóstico es gratuito. Una vez revisado el equipo, te informamos qué encontramos y el presupuesto antes de realizar cualquier reparación.</p></details>
           <details><summary>¿Cuánto tardan las reparaciones?</summary><p>Un mantenimiento puede resolverse en el día o dentro de las 24–48 horas según la agenda y el estado del equipo. Los trabajos de microsoldadura dependen de la complejidad y del repuesto disponible.</p></details>
-          <details><summary>¿Hay que dejar seña?</summary><p>Se confirma al coordinar el trabajo, especialmente cuando hace falta pedir un repuesto. Consultá antes de acercarte.</p></details>
-          <details><summary>¿Qué garantía tienen los arreglos?</summary><p>La garantía se entrega por escrito y corresponde al trabajo realizado y al componente intervenido. Las condiciones se informan junto con el presupuesto.</p></details>
+          <details><summary>¿Hay que dejar seña?</summary><p>No. No pedimos seña para iniciar una reparación. Primero realizamos el diagnóstico gratuito y te pasamos el presupuesto para que lo apruebes.</p></details>
+          <details><summary>¿Qué garantía tienen los arreglos?</summary><p>Los trabajos cuentan con 3 meses de garantía, correspondientes a la reparación realizada.</p></details>
           <details><summary>¿Atienden por orden de llegada o con turno?</summary><p>La atención es únicamente con turno coordinado por WhatsApp. No hay recepción permanente sin aviso previo.</p></details>
-          <details><summary>¿Aceptan transferencia, Mercado Pago o efectivo?</summary><p>Consultá los medios de pago disponibles al momento de coordinar el trabajo.</p></details>
+          <details><summary>¿Aceptan transferencia, Mercado Pago o efectivo?</summary><p>Sí. Aceptamos efectivo, transferencia bancaria y Mercado Pago.</p></details>
         </div>
       </div>
     </section>
@@ -392,8 +366,7 @@
             <div class="data-row"><span class="mono">Zona de atención</span><strong>Barrio Cardenal Samoré, Villa Lugano, CABA</strong></div>
             <div class="data-row"><span class="mono">Modalidad</span><strong>Únicamente con turno coordinado por WhatsApp.</strong></div>
             <div class="data-row"><span class="mono">WhatsApp / teléfono</span><strong>011 2404-7058</strong></div>
-            <div class="data-row"><span class="mono">Instagram</span><strong><a href="https://www.instagram.com/service_tec_garcia/" target="_blank" rel="noopener">@service_tec_garcia</a></strong></div>
-            <table class="hours" aria-label="Horarios de atención">
+                        <table class="hours" aria-label="Horarios de atención">
               <tr><td>Lunes a viernes</td><td>18:30–22:00</td></tr>
               <tr><td>Sábado</td><td>09:00–14:00</td></tr>
               <tr><td>Domingo</td><td>Cerrado</td></tr>
@@ -413,7 +386,7 @@
     <div class="shell">
       <div class="footer-main">
         <div><strong>STG / TALLER</strong><div class="mono" style="color:var(--muted)">Servicio técnico · Villa Lugano</div></div>
-        <div class="footer-links"><a href="https://wa.me/541124047058" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/service_tec_garcia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/" target="_blank" rel="noopener">Google Maps</a></div>
+        <div class="footer-links"><a href="https://wa.me/541124047058" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.google.com/maps/place/STG+%E2%80%93+Reparaci%C3%B3n+de+PC+y+Consolas/@-34.6662797,-58.4726697,20.06z/" target="_blank" rel="noopener">Google Maps</a></div>
       </div>
       <div class="footer-note mono">Atención con turno previo · Barrio Cardenal Samoré · CABA</div>
     </div>
